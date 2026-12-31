@@ -30,3 +30,11 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Dólar del día"
           git push origin datos
+      # Supabase pausa los proyectos gratis sin uso: una lectura por día lo mantiene despierto.
+      # La clave es la publicable, la misma que usa la web.
+      - name: Mantener despierta la base
+        if: always()
+        run: >
+          curl -fsS -o /dev/null --retry 3 --max-time 20
+          -H "apikey: sb_publishable_znEugqgiS3Py1QGcv17ucw_JS4TKant"
+          "https://ieqummcxftdqkdbwqunm.supabase.co/rest/v1/ajustes?select=id"

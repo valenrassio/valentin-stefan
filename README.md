@@ -12,7 +12,7 @@ Web en Next.js, exportada como sitio estático.
 
 **También base:** `lib/dolar.ts`, `lib/precio.ts`, `components/Dolar.tsx`, `scripts/dolar.mjs`.
 
-**Del cliente:** `lib/cliente.ts` (datos, tipos y piezas), `public/img`, el logo (`components/Logo.tsx`, `app/icon.svg`), las páginas, `app/globals.css`, y el nombre del repo en `scripts/publicar.sh`.
+**Del cliente:** `lib/cliente.ts` (datos, tipos y piezas), `public/img`, el logo (`components/Logo.tsx`, `app/icon.svg`), las páginas, `app/globals.css`, y el nombre del repo en `scripts/publicar.sh`. También la dirección y la clave de Supabase en `.github/workflows/dolar.yml`.
 
 ## Precios en dólares
 
