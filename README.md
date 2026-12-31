@@ -3,6 +3,7 @@
 Web en Next.js, exportada como sitio estático.
 
 - `npm run dev`: abrirla en la compu.
+- **Publicada en https://valentin-stefan.vercel.app**: cada `git push` a `main` se publica solo (proyecto `valentin-stefan`, equipo solaz1).
 - `npm run build`: genera `out/`. Para GitHub Pages, con `NEXT_PUBLIC_BASE_PATH=/valentin-stefan`; para Vercel, sin esa variable.
 - `bash scripts/publicar.sh`: compila y publica en GitHub Pages (rama `gh-pages`).
 
