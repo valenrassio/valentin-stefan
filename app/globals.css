@@ -192,6 +192,8 @@ h1, h2 { margin: 0; font-family: var(--f-titulos), sans-serif; font-weight: 400;
 .p-portada { aspect-ratio: 16 / 9; }
 .p-ayuda { color: #595959; }
 .p-solo { max-width: 560px; }
+.p-ingreso { max-width: 400px; margin: 12vh auto; }
+.p-ingreso h1 { font-size: 26px; text-transform: none; letter-spacing: 0; }
 
 @media (min-width: 861px) {
   .panel { display: grid; grid-template-columns: 240px 1fr; }

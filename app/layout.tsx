@@ -3,6 +3,7 @@ import { Josefin_Sans, Marcellus, Montserrat } from 'next/font/google'
 import Aparecer from '@/components/Aparecer'
 import Marco from '@/components/Marco'
 import Telon from '@/components/Telon'
+import { cliente } from '@/lib/cliente'
 import { ProveedorTienda } from '@/lib/tienda'
 import './globals.css'
 
@@ -11,8 +12,8 @@ const marca = Marcellus({ subsets: ['latin'], weight: '400', variable: '--f-marc
 const texto = Montserrat({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--f-texto' })
 
 export const metadata: Metadata = {
-  title: { default: 'Valentin Stefan Joyas', template: '%s | Valentin Stefan Joyas' },
-  description: 'Joyas en Villa de Merlo, San Luis: dijes, aros, anillos, alianzas y piezas a medida.',
+  title: { default: cliente.nombre, template: `%s | ${cliente.nombre}` },
+  description: cliente.descripcion,
   robots: { index: false, follow: false }, // propuesta: sacar al publicar la definitiva
 }
 

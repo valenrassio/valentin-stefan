@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Ficha from '@/components/Ficha'
-import { joyasIniciales } from '@/lib/datos'
+import { joyasIniciales } from '@/lib/cliente'
 
 type Props = { params: Promise<{ slug: string }> }
 export const dynamicParams = false

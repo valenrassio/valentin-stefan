@@ -1,10 +1,13 @@
 'use client'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { ajustesIniciales, joyasIniciales, type Ajustes, type Joya } from './datos'
+import { ajustesIniciales, cliente, joyasIniciales } from './cliente'
+import type { Ajustes, Joya } from './datos'
+import { conSupabase, escribirAjustes, escribirJoya, leerTodo } from './supabase'
 
-// Versión de muestra: lo que se cambia en /admin queda en este navegador.
-// Para pasar a Supabase se cambian solamente leer() y guardar().
-const CLAVE = { joyas: 'vs-joyas', ajustes: 'vs-ajustes', seleccion: 'vs-seleccion' }
+// Sin Supabase (muestra): lo que se cambia en /admin queda en este navegador.
+// Con Supabase: manda la base, y el navegador guarda la última copia buena por si la base no responde.
+const modo = conSupabase ? 'copia-' : ''
+const CLAVE = { joyas: `${cliente.id}-${modo}joyas`, ajustes: `${cliente.id}-${modo}ajustes`, seleccion: `${cliente.id}-seleccion` }
 
 function leer<T>(clave: string, porDefecto: T): T {
   try {
@@ -27,8 +30,9 @@ type Tienda = {
   joyas: Joya[]
   ajustes: Ajustes
   seleccion: string[]
-  guardarJoyas: (j: Joya[]) => boolean
-  guardarAjustes: (a: Ajustes) => boolean
+  guardarJoya: (j: Joya) => Promise<boolean>
+  guardarAjustes: (a: Ajustes) => Promise<boolean>
+  recargar: () => Promise<void>
   volverAlInicio: () => void
   alternar: (id: string) => void
   wa: (texto: string) => string
@@ -40,6 +44,18 @@ export function ProveedorTienda({ children }: { children: React.ReactNode }) {
   const [ajustes, setAjustes] = useState(ajustesIniciales)
   const [seleccion, setSeleccion] = useState<string[]>([])
 
+  const recargar = useCallback(async () => {
+    if (!conSupabase) return
+    const d = await leerTodo()
+    if (!d) return // la base no respondió: queda lo que ya se ve
+    const a = { ...ajustesIniciales, ...d.ajustes }
+    setJoyas(d.joyas)
+    setAjustes(a)
+    // Solo lo visible: el dueño, adentro del panel, también lee las piezas ocultas.
+    guardar(CLAVE.joyas, d.joyas.filter((x) => x.visible))
+    guardar(CLAVE.ajustes, a)
+  }, [])
+
   useEffect(() => {
     const cargar = () => {
       setJoyas(leer(CLAVE.joyas, joyasIniciales))
@@ -47,20 +63,32 @@ export function ProveedorTienda({ children }: { children: React.ReactNode }) {
       setSeleccion(leer(CLAVE.seleccion, []))
     }
     cargar()
+    if (conSupabase) { recargar(); return }
     window.addEventListener('storage', cargar) // panel y sitio abiertos en dos pestañas
     return () => window.removeEventListener('storage', cargar)
-  }, [])
+  }, [recargar])
 
-  const guardarJoyas = useCallback((n: Joya[]) => {
+  const guardarJoya = useCallback(async (x: Joya) => {
+    if (conSupabase) {
+      const ok = await escribirJoya(x)
+      if (ok) await recargar()
+      return ok
+    }
+    const n = joyas.some((y) => y.id === x.id) ? joyas.map((y) => (y.id === x.id ? x : y)) : [x, ...joyas]
     const ok = guardar(CLAVE.joyas, n)
     if (ok) setJoyas(n)
     return ok
-  }, [])
-  const guardarAjustes = useCallback((n: Ajustes) => {
+  }, [joyas, recargar])
+  const guardarAjustes = useCallback(async (n: Ajustes) => {
+    if (conSupabase) {
+      const ok = await escribirAjustes(n)
+      if (ok) await recargar()
+      return ok
+    }
     const ok = guardar(CLAVE.ajustes, n)
     if (ok) setAjustes(n)
     return ok
-  }, [])
+  }, [recargar])
   const volverAlInicio = useCallback(() => {
     try {
       localStorage.removeItem(CLAVE.joyas)
@@ -78,9 +106,9 @@ export function ProveedorTienda({ children }: { children: React.ReactNode }) {
   }, [])
 
   const valor = useMemo<Tienda>(() => ({
-    joyas, ajustes, seleccion, guardarJoyas, guardarAjustes, volverAlInicio, alternar,
+    joyas, ajustes, seleccion, guardarJoya, guardarAjustes, recargar, volverAlInicio, alternar,
     wa: (t) => `https://wa.me/${ajustes.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(t)}`,
-  }), [joyas, ajustes, seleccion, guardarJoyas, guardarAjustes, volverAlInicio, alternar])
+  }), [joyas, ajustes, seleccion, guardarJoya, guardarAjustes, recargar, volverAlInicio, alternar])
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>
 }

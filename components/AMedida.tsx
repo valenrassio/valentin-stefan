@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { cliente } from '@/lib/cliente'
 import { foto } from '@/lib/datos'
 import { useTienda } from '@/lib/tienda'
 import Opciones from './Opciones'
@@ -9,7 +10,7 @@ export default function AMedida() {
   const [pieza, setPieza] = useState('Anillo')
   const [metal, setMetal] = useState('No sé todavía')
   const [idea, setIdea] = useState('')
-  const texto = `Hola Valentín, quiero hacer a medida: ${pieza.toLowerCase()}. Metal: ${metal.toLowerCase()}.${idea.trim() ? ` La idea: ${idea.trim()}` : ''}`
+  const texto = `${cliente.saludo} quiero hacer a medida: ${pieza.toLowerCase()}. Metal: ${metal.toLowerCase()}.${idea.trim() ? ` La idea: ${idea.trim()}` : ''}`
   return (
     <div className="medida">
       <h1 data-ap>Diseño y fabricación<br />de joyas a medida</h1>

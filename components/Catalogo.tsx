@@ -1,7 +1,8 @@
 'use client'
 import Link from 'next/link'
 import { useState } from 'react'
-import { TIPOS, tipoAUrl, type Tipo } from '@/lib/datos'
+import { cliente, TIPOS } from '@/lib/cliente'
+import { tipoAUrl, type Tipo } from '@/lib/datos'
 import { useTienda } from '@/lib/tienda'
 import Tarjeta from './Tarjeta'
 
@@ -24,7 +25,7 @@ export default function Catalogo({ tipo }: { tipo?: Tipo }) {
         <Link href="/joyas/" aria-current={tipo ? undefined : 'page'}>Todo</Link>
         {TIPOS.map((t) => <Link key={t} href={`/joyas/${tipoAUrl(t)}/`} aria-current={t === tipo ? 'page' : undefined}>{t}</Link>)}
       </nav>
-      {!lista.length && <p className="vacio">No hay piezas {busca ? 'con esa búsqueda' : 'cargadas en este tipo'}. <a href={wa('Hola Valentín, estoy buscando una pieza: ' + (q || tipo))} target="_blank" rel="noopener">Escribinos</a> y te decimos si está en el local.</p>}
+      {!lista.length && <p className="vacio">No hay piezas {busca ? 'con esa búsqueda' : 'cargadas en este tipo'}. <a href={wa(`${cliente.saludo} estoy buscando una pieza: ${q || tipo}`)} target="_blank" rel="noopener">Escribinos</a> y te decimos si está en el local.</p>}
       <div className="grilla">
         {lista.map((x, i) => {
           const ancha = mezclado && !!x.destacada && !!x.ancha

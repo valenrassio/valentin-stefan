@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useState } from 'react'
+import { cliente } from '@/lib/cliente'
 import { foto, precioTexto } from '@/lib/datos'
 import { useTienda } from '@/lib/tienda'
 import Opciones from './Opciones'
@@ -13,7 +14,7 @@ export default function Ficha({ id }: { id: string }) {
   if (!joya) return <p className="vacio">Esta pieza no está disponible. <Link href="/joyas/">Ver todas las joyas</Link></p>
 
   const elegida = parte || joya.partes?.[0] || ''
-  const texto = `Hola Valentín, quiero consultar por: ${joya.nombre}${joya.partes ? ` (${elegida.toLowerCase()})` : ''}.`
+  const texto = `${cliente.saludo} quiero consultar por: ${joya.nombre}${joya.partes ? ` (${elegida.toLowerCase()})` : ''}.`
   const otras = joyas.filter((x) => x.visible && x.id !== id)
   const parecidas = [...otras.filter((x) => x.tipo === joya.tipo), ...otras.filter((x) => x.tipo !== joya.tipo)].slice(0, 6)
   const enLista = seleccion.includes(id)
@@ -33,7 +34,7 @@ export default function Ficha({ id }: { id: string }) {
           </div>
           <div className="pliegues" data-ap style={{ '--i': 2 } as React.CSSProperties}>
             {joya.detalle && <details open><summary>Detalle</summary><p>{joya.detalle}</p></details>}
-            <details><summary>Verlo en el local</summary><p>Av. del Sol 415, Villa de Merlo, frente al Hotel Clima 3.</p></details>
+            <details><summary>Verlo en el local</summary><p>{cliente.direccion}. {cliente.referencia}.</p></details>
             <details><summary>Pedir algo parecido</summary><p>Si te gusta la idea pero querés otra forma o medida, lo podemos hacer <Link href="/a-medida/">a medida</Link>.</p></details>
           </div>
         </div>

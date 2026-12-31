@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Catalogo from '@/components/Catalogo'
-import { TIPOS, tipoAUrl, urlATipo } from '@/lib/datos'
+import { TIPOS } from '@/lib/cliente'
+import { tipoAUrl, urlATipo } from '@/lib/datos'
 
 type Props = { params: Promise<{ tipo: string }> }
 export const dynamicParams = false

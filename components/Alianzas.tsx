@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { cliente } from '@/lib/cliente'
 import { foto } from '@/lib/datos'
 import { useTienda } from '@/lib/tienda'
 import Opciones from './Opciones'
@@ -12,7 +13,7 @@ export default function Alianzas() {
   const [b, setB] = useState('')
   const [grabado, setGrabado] = useState('')
   const medidas = [a, b].map((x) => x.trim()).filter(Boolean).join(' y ')
-  const texto = `Hola Valentín, quiero consultar por alianzas clásicas de ${metal.toLowerCase()}. ` +
+  const texto = `${cliente.saludo} quiero consultar por alianzas clásicas de ${metal.toLowerCase()}. ` +
     (sabe === 'La sé' && medidas ? `Medidas: ${medidas}.` : 'Todavía no sé la medida.') +
     (grabado.trim() ? ` Grabado: ${grabado.trim()}.` : '')
   return (
