@@ -4,8 +4,7 @@ Web en Next.js, exportada como sitio estático.
 
 - `npm run dev`: abrirla en la compu.
 - **Publicada en https://valentin-stefan.vercel.app**: cada `git push` a `main` se publica solo (proyecto `valentin-stefan`, equipo solaz1).
-- `npm run build`: genera `out/`. Para GitHub Pages, con `NEXT_PUBLIC_BASE_PATH=/valentin-stefan`; para Vercel, sin esa variable.
-- `bash scripts/publicar.sh`: compila y publica en GitHub Pages (rama `gh-pages`).
+- `npm run build`: genera `out/`. La rama `gh-pages` solo redirige el link viejo de GitHub Pages a Vercel.
 
 ## Qué es la base y qué es del cliente
 
@@ -13,7 +12,7 @@ Web en Next.js, exportada como sitio estático.
 
 **También base:** `lib/dolar.ts`, `lib/precio.ts`, `components/Dolar.tsx`, `scripts/dolar.mjs`.
 
-**Del cliente:** `lib/cliente.ts` (datos, tipos y piezas), `public/img`, el logo (`components/Logo.tsx`, `app/icon.svg`), las páginas, `app/globals.css`, y el nombre del repo en `scripts/publicar.sh`. También la dirección y la clave de Supabase en `.github/workflows/dolar.yml`.
+**Del cliente:** `lib/cliente.ts` (datos, tipos y piezas), `public/img`, el logo (`components/Logo.tsx`, `app/icon.svg`), las páginas, `app/globals.css`. También la dirección y la clave de Supabase en `.github/workflows/dolar.yml`.
 
 ## Precios en dólares
 
