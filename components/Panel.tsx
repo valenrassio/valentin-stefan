@@ -6,41 +6,12 @@ import { foto, type Joya, type Metal, type Tipo } from '@/lib/datos'
 import { conSupabase, entrar, esAdmin, salir } from '@/lib/supabase'
 import { hacerCuenta } from '@/lib/precio'
 import { useTienda } from '@/lib/tienda'
+import BotonFoto, { NO_GUARDO } from './BotonFoto'
 import Dolar, { CuentaTexto } from './Dolar'
 import Logo from './Logo'
-
-// Achica la foto antes de guardarla: una del celular pesa varios megas.
-async function achicar(archivo: File, lado: number): Promise<string> {
-  const img = await createImageBitmap(archivo)
-  const k = Math.min(1, lado / Math.max(img.width, img.height))
-  const c = document.createElement('canvas')
-  c.width = Math.round(img.width * k)
-  c.height = Math.round(img.height * k)
-  c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height)
-  return c.toDataURL('image/jpeg', 0.82)
-}
+import PanelMedida from './PanelMedida'
 
 const decimal = (s: string) => s.replace(/[^\d.,]/g, '')
-const NO_GUARDO = conSupabase
-  ? 'No se pudo guardar. Revisá la conexión, o salí y volvé a entrar.'
-  : 'No se pudo guardar: este navegador no tiene más lugar. Probá con menos fotos.'
-
-function BotonFoto({ lado, alElegir }: { lado: number; alElegir: (src: string) => void }) {
-  const [error, setError] = useState('')
-  return (
-    <span>
-      <label className="p-foto">Cambiar foto
-        <input type="file" accept="image/*" onChange={async (e) => {
-          const f = e.target.files?.[0]
-          e.target.value = ''
-          if (!f) return
-          try { alElegir(await achicar(f, lado)); setError('') } catch { setError('No pudimos leer esa foto. Probá con un JPG o PNG.') }
-        }} />
-      </label>
-      {error && <span role="alert" className="p-error">{error}</span>}
-    </span>
-  )
-}
 
 function Joyas() {
   const { joyas, ajustes, dias, precio, guardarJoya } = useTienda()
@@ -128,7 +99,7 @@ function AjustesForm({ que }: { que: 'portada' | 'contacto' }) {
   )
 }
 
-const SECCIONES = [['joyas', 'Joyas'], ['dolar', 'Dólar y precios'], ['portada', 'Portada'], ['contacto', 'Horarios y contacto']] as const
+const SECCIONES = [['joyas', 'Joyas'], ['dolar', 'Dólar y precios'], ['medida', 'A medida'], ['portada', 'Portada'], ['contacto', 'Horarios y contacto']] as const
 
 function Ingreso({ alEntrar }: { alEntrar: () => void }) {
   const [error, setError] = useState('')
@@ -174,7 +145,7 @@ function Adentro({ alSalir }: { alSalir: () => void }) {
       </aside>
       <main>
         {conSupabase ? <p className="p-muestra"><button onClick={alSalir}>Salir</button></p> : <p className="p-muestra">Panel de muestra: los cambios se ven solo en este dispositivo. <button onClick={() => { if (confirm('¿Volver todo a como estaba al principio?')) { volverAlInicio(); location.reload() } }}>Volver al inicio</button></p>}
-        {seccion === 'joyas' ? <Joyas /> : seccion === 'dolar' ? <Dolar noGuardo={NO_GUARDO} /> : <AjustesForm key={seccion} que={seccion} />}
+        {seccion === 'joyas' ? <Joyas /> : seccion === 'dolar' ? <Dolar noGuardo={NO_GUARDO} /> : seccion === 'medida' ? <PanelMedida /> : <AjustesForm key={seccion} que={seccion} />}
       </main>
     </div>
   )

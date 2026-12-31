@@ -1,4 +1,4 @@
-import type { Ajustes, Joya } from './datos'
+import type { Ajustes, Joya, OpcionMedida } from './datos'
 
 // TODO lo propio de este cliente en cuanto a datos. Para otro cliente se cambia este archivo,
 // las fotos de public/img, el logo (components/Logo.tsx, app/icon.svg) y el diseño (páginas y app/globals.css).
@@ -19,6 +19,32 @@ export const cliente = {
 
 export const TIPOS = ['Anillos', 'Alianzas', 'Aros', 'Collares', 'Pulseras', 'Dijes'] as const
 
+const o = (id: string, nombre: string, img = '', color?: string): OpcionMedida => ({ id, nombre, img: img && `/img/${img}.jpg`, visible: true, ...(color && { color }) })
+
+// OPCIONES DE EJEMPLO: el dueño las corrige en el panel, sección "A medida".
+const medida: Ajustes['medida'] = {
+  pieza: [o('anillo', 'Anillo', 'anillo-celeste'), o('alianzas', 'Alianzas', 'alianzas'), o('dije', 'Dije', 'rosa'), o('cadena', 'Cadena'), o('aros', 'Aros', 'aros-gota'), o('pulsera', 'Pulsera', 'pulsera-perlas'), o('otra', 'Otra cosa')],
+  'estilo:anillo': [o('liso', 'Liso'), o('sello', 'Sello'), o('piedra', 'Con piedra', 'anillo-celeste'), o('trenzado', 'Trenzado'), o('figura', 'Con una figura')],
+  'estilo:alianzas': [o('clasicas', 'Clásicas', 'alianzas'), o('planas', 'Planas'), o('con-piedra', 'Con piedra'), o('dos-metales', 'De dos metales')],
+  'estilo:dije': [o('inicial', 'Inicial o nombre'), o('animal', 'Animal', 'elefante'), o('simbolo', 'Símbolo', 'clave-de-sol'), o('medalla', 'Medalla'), o('foto', 'Foto grabada')],
+  'estilo:cadena': [o('fina', 'Fina'), o('gruesa', 'Gruesa'), o('grumet', 'Grumet'), o('rolo', 'Rolo')],
+  'estilo:aros': [o('argolla', 'Argolla', 'argollas-trenzadas'), o('pasante', 'Pasante'), o('colgante', 'Colgante', 'aros-colgantes'), o('piedra', 'Con piedra', 'aros-largos')],
+  'estilo:pulsera': [o('cadena', 'De cadena'), o('perlas', 'Con perlas', 'pulsera-perlas'), o('rigida', 'Rígida'), o('dijes', 'Con dijes')],
+  metal: [o('plata', 'Plata'), o('oro', 'Oro'), o('plata-oro', 'Plata con oro')],
+  terminacion: [o('brillante', 'Brillante'), o('mate', 'Mate'), o('martillado', 'Martillado'), o('oxidado', 'Oxidado')],
+  piedra: [o('sin', 'Sin piedra'), o('circonia', 'Circonia', '', '#e9eef2'), o('perla', 'Perla', '', '#efe6d8'), o('turquesa', 'Turquesa', '', '#3fb8b0'), o('amatista', 'Amatista', '', '#8a5bb0'), o('granate', 'Granate', '', '#8c1c2c'), o('onix', 'Ónix', '', '#151515')],
+}
+
+// Qué más se pregunta según la pieza. Las que el dueño agregue preguntan solo el grabado.
+export const piezasMedida: Record<string, { medida?: 'talle' | 'par' | 'largo'; grabado: boolean }> = {
+  anillo: { medida: 'talle', grabado: true },
+  alianzas: { medida: 'par', grabado: true },
+  dije: { grabado: true },
+  cadena: { medida: 'largo', grabado: false },
+  aros: { grabado: false },
+  pulsera: { medida: 'largo', grabado: true },
+}
+
 export const ajustesIniciales: Ajustes = {
   whatsapp: '',
   horarios: '',
@@ -28,6 +54,7 @@ export const ajustesIniciales: Ajustes = {
   usdPlata: '6', // PRECIOS FICTICIOS: faltan los reales
   usdOro: '160',
   redondeo: '100',
+  medida,
 }
 
 const j = (id: string, nombre: string, tipo: Joya['tipo'], material: string, img: string, extra: Partial<Joya> = {}): Joya => ({

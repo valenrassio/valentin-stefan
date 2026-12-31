@@ -26,6 +26,9 @@ export type Joya = {
   pagina?: string // si tiene una página especial en vez de la ficha
 }
 
+// Una opción de la página "A medida". Las listas van por clave: pieza, metal, terminacion, piedra y estilo:<id de la pieza>.
+export type OpcionMedida = { id: string; nombre: string; img: string; visible: boolean; color?: string }
+
 export type Ajustes = {
   whatsapp: string
   horarios: string
@@ -35,6 +38,7 @@ export type Ajustes = {
   usdPlata: string // US$ por gramo
   usdOro: string
   redondeo: string // en pesos
+  medida: Record<string, OpcionMedida[]>
 }
 
 export const tipoAUrl = (t: Tipo) => t.toLowerCase()

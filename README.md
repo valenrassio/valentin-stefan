@@ -18,6 +18,10 @@ Web en Next.js, exportada como sitio estático.
 
 Precio = (gramos × US$ por gramo + extra en US$) × dólar del día, redondeado para arriba. `.github/workflows/dolar.yml` guarda la cotización cada mañana en la rama `datos` y la web la usa desde las 8:00. Los valores iniciales de `lib/cliente.ts` son ficticios.
 
+## A medida
+
+Las opciones (pieza, estilos, metal, terminación, piedra) se editan en el panel y se guardan en `ajustes.datos.medida`. Las iniciales están en `lib/cliente.ts` y son de ejemplo; ahí también está qué se pregunta según la pieza (`piezasMedida`).
+
 ## Conectar Supabase
 
 Cada cliente va en su propio proyecto; nunca se comparte entre clientes.
