@@ -92,6 +92,7 @@ h1, h2 { margin: 0; font-family: var(--f-titulos), sans-serif; font-weight: 400;
 .tarjeta-datos { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 12px; font-size: 13px; }
 .tarjeta-datos a { font-weight: 600; font-size: 14px; line-height: 1.4; }
 .tarjeta-datos span { color: #595959; text-align: right; }
+.tarjeta-datos b { color: #000; font-weight: 500; white-space: nowrap; }
 .catalogo-cabeza { padding: 56px var(--margen) 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px; }
 .catalogo-cabeza h1 { font-size: clamp(32px, 3.4vw, 48px); }
 .catalogo-cabeza label { display: flex; align-items: center; gap: 12px; font-size: 14px; border-bottom: 1px solid; }
@@ -139,7 +140,9 @@ h1, h2 { margin: 0; font-family: var(--f-titulos), sans-serif; font-weight: 400;
 .alianzas .opciones [aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 14px; }
 .mensaje { background: #fff; color: #000; padding: 28px clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; font-size: 17px; }
-.mensaje p { flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere; }
+.mensaje > div { flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere; }
+.mensaje .gris { margin-bottom: 14px; }
+.precio-par { font-size: 20px; }
 .mensaje .boton { font-size: 15px; }
 
 /* ---- A medida ---- */
@@ -195,7 +198,30 @@ h1, h2 { margin: 0; font-family: var(--f-titulos), sans-serif; font-weight: 400;
 .p-ingreso { max-width: 400px; margin: 12vh auto; }
 .p-ingreso h1 { font-size: 26px; text-transform: none; letter-spacing: 0; }
 
+.p-cuenta { font-weight: 400; font-size: 14px; color: #595959; line-height: 1.6; }
+.p-cuenta b { color: #000; }
+.p-dolar { display: grid; gap: 16px; margin-bottom: 16px; }
+.p-hoy { background: #000; color: #fff; padding: 20px; }
+.p-hoy strong { display: block; font: 300 52px/1.1 var(--f-titulos), sans-serif; margin: 10px 0 6px; }
+.p-hoy h2, .p-caja h2 { font: 600 16px/1.4 var(--f-texto), sans-serif; text-transform: none; letter-spacing: 0; }
+.p-caja { background: #fff; padding: 20px; min-width: 0; margin-top: 16px; }
+.p-dolar .p-caja { margin: 0; }
+.p-caja-cabeza { display: flex; justify-content: space-between; align-items: center; }
+.p-caja-cabeza button { min-height: 44px; border: 0; background: none; padding: 0; text-decoration: underline; text-underline-offset: 4px; }
+.p-caja table { width: 100%; border-collapse: collapse; margin: 8px 0; font-variant-numeric: tabular-nums; }
+.p-caja th, .p-caja td { padding: 9px 4px; text-align: right; font-weight: 400; border-bottom: 1px solid #dedede; }
+.p-caja th:first-child { text-align: left; }
+@media (max-width: 480px) { .p-caja table { font-size: 13px; } }
+.p-caja thead th { font-size: 13px; color: #595959; }
+.p-caja [data-activa] > * { font-weight: 600; }
+.p-lista .p-fila-cuenta { justify-content: flex-start; align-items: flex-start; padding-inline: 0; }
+.p-fila-cuenta img { width: 48px; height: 60px; flex-shrink: 0; }
+.p-fila-cuenta .p-cuenta { display: block; margin-top: 4px; }
+
 @media (min-width: 861px) {
+  .p-dolar { grid-template-columns: 1fr 1fr; }
+  .p-valores { grid-template-columns: 1fr 1fr; }
+  .p-valores h2, .p-valores > div { grid-column: 1 / -1; }
   .panel { display: grid; grid-template-columns: 240px 1fr; }
   .panel aside { display: flex; flex-direction: column; align-items: stretch; gap: 28px; padding: 28px 18px; }
   .panel nav { flex-direction: column; }

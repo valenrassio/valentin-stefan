@@ -1,7 +1,9 @@
 'use client'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { ajustesIniciales, cliente, joyasIniciales } from './cliente'
-import type { Ajustes, Joya } from './datos'
+import type { Ajustes, Joya, Metal } from './datos'
+import { dolarGuardado, leerDolar, type DolarDia } from './dolar'
+import { pesos, precioDe } from './precio'
 import { conSupabase, escribirAjustes, escribirJoya, leerTodo } from './supabase'
 
 // Sin Supabase (muestra): lo que se cambia en /admin queda en este navegador.
@@ -26,7 +28,17 @@ function guardar(clave: string, valor: unknown): boolean {
   }
 }
 
+// Lo guardado antes de los precios en dólares no trae esos campos: se completan.
+const inicial = new Map(joyasIniciales.map((x) => [x.id, x]))
+const completar = (x: Joya): Joya => {
+  if (x.modo) return x
+  const i = inicial.get(x.id)
+  return { ...x, modo: x.precio ? 'fijo' : (i?.modo ?? 'consultar'), metal: i?.metal ?? 'Plata', gramos: i?.gramos ?? '', gramosOro: i?.gramosOro, extraUsd: i?.extraUsd }
+}
+
 type Tienda = {
+  dias: DolarDia[] // el dólar de cada día; el primero es el que vale hoy
+  precio: (x: Joya, metal?: Metal) => string // '' = a consultar
   joyas: Joya[]
   ajustes: Ajustes
   seleccion: string[]
@@ -42,6 +54,7 @@ const Contexto = createContext<Tienda | null>(null)
 export function ProveedorTienda({ children }: { children: React.ReactNode }) {
   const [joyas, setJoyas] = useState(joyasIniciales)
   const [ajustes, setAjustes] = useState(ajustesIniciales)
+  const [dias, setDias] = useState<DolarDia[]>([])
   const [seleccion, setSeleccion] = useState<string[]>([])
 
   const recargar = useCallback(async () => {
@@ -49,7 +62,7 @@ export function ProveedorTienda({ children }: { children: React.ReactNode }) {
     const d = await leerTodo()
     if (!d) return // la base no respondió: queda lo que ya se ve
     const a = { ...ajustesIniciales, ...d.ajustes }
-    setJoyas(d.joyas)
+    setJoyas(d.joyas.map(completar))
     setAjustes(a)
     // Solo lo visible: el dueño, adentro del panel, también lee las piezas ocultas.
     guardar(CLAVE.joyas, d.joyas.filter((x) => x.visible))
@@ -58,7 +71,7 @@ export function ProveedorTienda({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const cargar = () => {
-      setJoyas(leer(CLAVE.joyas, joyasIniciales))
+      setJoyas(leer(CLAVE.joyas, joyasIniciales).map(completar))
       setAjustes({ ...ajustesIniciales, ...leer(CLAVE.ajustes, {}) })
       setSeleccion(leer(CLAVE.seleccion, []))
     }
@@ -67,6 +80,16 @@ export function ProveedorTienda({ children }: { children: React.ReactNode }) {
     window.addEventListener('storage', cargar) // panel y sitio abiertos en dos pestañas
     return () => window.removeEventListener('storage', cargar)
   }, [recargar])
+
+  useEffect(() => {
+    setDias(dolarGuardado())
+    const mirar = () => { if (!document.hidden) leerDolar().then(setDias) }
+    mirar()
+    // Si la página queda abierta, a las 8 cambia sola.
+    const t = setInterval(mirar, 5 * 60_000)
+    document.addEventListener('visibilitychange', mirar)
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', mirar) }
+  }, [])
 
   const guardarJoya = useCallback(async (x: Joya) => {
     if (conSupabase) {
@@ -106,9 +129,11 @@ export function ProveedorTienda({ children }: { children: React.ReactNode }) {
   }, [])
 
   const valor = useMemo<Tienda>(() => ({
+    dias,
+    precio: (x, metal) => { const p = precioDe(x, ajustes, dias[0], metal); return p ? pesos(p) : '' },
     joyas, ajustes, seleccion, guardarJoya, guardarAjustes, recargar, volverAlInicio, alternar,
     wa: (t) => `https://wa.me/${ajustes.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(t)}`,
-  }), [joyas, ajustes, seleccion, guardarJoya, guardarAjustes, recargar, volverAlInicio, alternar])
+  }), [dias, joyas, ajustes, seleccion, guardarJoya, guardarAjustes, recargar, volverAlInicio, alternar])
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>
 }

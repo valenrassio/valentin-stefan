@@ -2,9 +2,11 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { cliente, TIPOS } from '@/lib/cliente'
-import { foto, precioTexto, type Joya, type Tipo } from '@/lib/datos'
+import { foto, type Joya, type Metal, type Tipo } from '@/lib/datos'
 import { conSupabase, entrar, esAdmin, salir } from '@/lib/supabase'
+import { hacerCuenta } from '@/lib/precio'
 import { useTienda } from '@/lib/tienda'
+import Dolar, { CuentaTexto } from './Dolar'
 import Logo from './Logo'
 
 // Achica la foto antes de guardarla: una del celular pesa varios megas.
@@ -18,6 +20,7 @@ async function achicar(archivo: File, lado: number): Promise<string> {
   return c.toDataURL('image/jpeg', 0.82)
 }
 
+const decimal = (s: string) => s.replace(/[^\d.,]/g, '')
 const NO_GUARDO = conSupabase
   ? 'No se pudo guardar. Revisá la conexión, o salí y volvé a entrar.'
   : 'No se pudo guardar: este navegador no tiene más lugar. Probá con menos fotos.'
@@ -40,13 +43,14 @@ function BotonFoto({ lado, alElegir }: { lado: number; alElegir: (src: string) =
 }
 
 function Joyas() {
-  const { joyas, guardarJoya } = useTienda()
+  const { joyas, ajustes, dias, precio, guardarJoya } = useTienda()
   const [borrador, setBorrador] = useState<Joya | null>(null)
   const [nota, setNota] = useState('')
   const form = useRef<HTMLFormElement>(null)
   const idBorrador = borrador?.id
   useEffect(() => { if (idBorrador) form.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [idBorrador])
 
+  const cuenta = borrador && hacerCuenta(borrador, ajustes, dias[0])
   const editar = (x: Joya) => { setBorrador(x); setNota('') }
   const cambiar = (c: Partial<Joya>) => { setBorrador((b) => b && { ...b, ...c }); setNota('') }
   const guardar = async (e: React.FormEvent) => {
@@ -59,12 +63,12 @@ function Joyas() {
   return (
     <>
       <div className="p-titulo"><h1>Joyas</h1>
-        <button className="boton" onClick={() => editar({ id: `pieza-${Date.now()}`, nombre: '', tipo: 'Anillos', material: '', img: '', visible: true, precio: '' })}>Agregar joya</button></div>
+        <button className="boton" onClick={() => editar({ id: `pieza-${Date.now()}`, nombre: '', tipo: 'Anillos', material: '', img: '', visible: true, modo: 'dolar', precio: '', metal: 'Plata', gramos: '' })}>Agregar joya</button></div>
       <div className="p-cuerpo">
         <ul className="p-lista">
           {joyas.map((x) => (
             <li key={x.id} data-activa={x.id === idBorrador || undefined}>
-              <button className="p-pieza" onClick={() => editar(x)}><img src={foto(x.img)} alt="" loading="lazy" /><span><b>{x.nombre}</b><small>{x.tipo} · {precioTexto(x.precio)}</small></span></button>
+              <button className="p-pieza" onClick={() => editar(x)}><img src={foto(x.img)} alt="" loading="lazy" /><span><b>{x.nombre}</b><small>{x.tipo} · {precio(x) || 'Consultar precio'}</small></span></button>
               <button className="p-llave" role="switch" aria-checked={x.visible} aria-label={`Mostrar ${x.nombre} en la web`}
                 onClick={async () => {
                   if (!(await guardarJoya({ ...x, visible: !x.visible }))) { alert(NO_GUARDO); return }
@@ -80,7 +84,15 @@ function Joyas() {
             <label>Nombre<input required value={borrador.nombre} onChange={(e) => cambiar({ nombre: e.target.value })} /></label>
             <label>Tipo<select value={borrador.tipo} onChange={(e) => cambiar({ tipo: e.target.value as Tipo })}>{TIPOS.map((t) => <option key={t}>{t}</option>)}</select></label>
             <label>Material<input value={borrador.material} onChange={(e) => cambiar({ material: e.target.value })} placeholder="Ej: Plata" /></label>
-            <label>Precio en pesos<input inputMode="numeric" value={borrador.precio} onChange={(e) => cambiar({ precio: e.target.value.replace(/\D/g, '') })} placeholder="Vacío = Consultar precio" /></label>
+            <label>Precio<select value={borrador.modo} onChange={(e) => cambiar({ modo: e.target.value as Joya['modo'] })}><option value="dolar">Sigue al dólar</option><option value="fijo">Fijo en pesos</option><option value="consultar">Consultar precio</option></select></label>
+            {borrador.modo === 'fijo' && <label>Precio en pesos<input inputMode="numeric" required value={borrador.precio} onChange={(e) => cambiar({ precio: e.target.value.replace(/\D/g, '') })} /></label>}
+            {borrador.modo === 'dolar' && <>
+              <label>Metal<select value={borrador.metal} onChange={(e) => cambiar({ metal: e.target.value as Metal })}><option>Plata</option><option>Oro</option></select></label>
+              <label>Gramos<input inputMode="decimal" required value={borrador.gramos} onChange={(e) => cambiar({ gramos: decimal(e.target.value) })} placeholder="Ej: 4,5" /></label>
+              {borrador.metal === 'Plata' && <label>Gramos si es de oro (opcional)<input inputMode="decimal" value={borrador.gramosOro ?? ''} onChange={(e) => cambiar({ gramosOro: decimal(e.target.value) })} placeholder="Vacío = no se hace en oro" /></label>}
+              <label>Piedras y mano de obra, en dólares (opcional)<input inputMode="decimal" value={borrador.extraUsd ?? ''} onChange={(e) => cambiar({ extraUsd: decimal(e.target.value) })} /></label>
+              {cuenta && <CuentaTexto c={cuenta} />}
+            </>}
             <label>Detalle<textarea rows={3} value={borrador.detalle ?? ''} onChange={(e) => cambiar({ detalle: e.target.value })} /></label>
             <button className="boton">Guardar cambios</button>
             <p role="status">{nota}</p>
@@ -116,7 +128,7 @@ function AjustesForm({ que }: { que: 'portada' | 'contacto' }) {
   )
 }
 
-const SECCIONES = [['joyas', 'Joyas'], ['portada', 'Portada'], ['contacto', 'Horarios y contacto']] as const
+const SECCIONES = [['joyas', 'Joyas'], ['dolar', 'Dólar y precios'], ['portada', 'Portada'], ['contacto', 'Horarios y contacto']] as const
 
 function Ingreso({ alEntrar }: { alEntrar: () => void }) {
   const [error, setError] = useState('')
@@ -162,7 +174,7 @@ function Adentro({ alSalir }: { alSalir: () => void }) {
       </aside>
       <main>
         {conSupabase ? <p className="p-muestra"><button onClick={alSalir}>Salir</button></p> : <p className="p-muestra">Panel de muestra: los cambios se ven solo en este dispositivo. <button onClick={() => { if (confirm('¿Volver todo a como estaba al principio?')) { volverAlInicio(); location.reload() } }}>Volver al inicio</button></p>}
-        {seccion === 'joyas' ? <Joyas /> : <AjustesForm key={seccion} que={seccion} />}
+        {seccion === 'joyas' ? <Joyas /> : seccion === 'dolar' ? <Dolar noGuardo={NO_GUARDO} /> : <AjustesForm key={seccion} que={seccion} />}
       </main>
     </div>
   )

@@ -1,6 +1,9 @@
 import { joyasIniciales, TIPOS } from './cliente'
+import type { TipoDolar } from './dolar'
 
 export type Tipo = (typeof TIPOS)[number]
+
+export type Metal = 'Plata' | 'Oro'
 
 export type Joya = {
   id: string
@@ -9,7 +12,12 @@ export type Joya = {
   material: string
   img: string
   visible: boolean
-  precio: string // solo números; vacío = "Consultar precio"
+  modo: 'dolar' | 'fijo' | 'consultar' // cómo se arma el precio (lib/precio.ts)
+  precio: string // en pesos, solo para el modo fijo
+  metal: Metal // para la cuenta; lo que lee el cliente es "material"
+  gramos: string
+  gramosOro?: string // si la pieza de plata también se hace en oro
+  extraUsd?: string // piedras, mano de obra
   detalle?: string
   destacada?: boolean // ocupa doble lugar en el catálogo
   ancha?: string // foto apaisada, para la franja de todo el ancho
@@ -23,6 +31,10 @@ export type Ajustes = {
   horarios: string
   portadaTitulo: string
   portadaImg: string
+  dolarTipo: TipoDolar
+  usdPlata: string // US$ por gramo
+  usdOro: string
+  redondeo: string // en pesos
 }
 
 export const tipoAUrl = (t: Tipo) => t.toLowerCase()
@@ -35,5 +47,3 @@ export const urlJoya = (x: Joya) =>
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 export const foto = (src: string) => (src.startsWith('/') ? base + src : src)
-
-export const precioTexto = (p: string) => (p ? '$ ' + Number(p).toLocaleString('es-AR') : 'Consultar precio')

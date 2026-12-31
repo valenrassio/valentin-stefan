@@ -10,7 +10,13 @@ Web en Next.js, exportada como sitio estático.
 
 **Base (no se toca por cliente):** `lib/datos.ts`, `lib/tienda.tsx`, `lib/supabase.ts`, `components/Panel.tsx`, `components/Aparecer.tsx`, `supabase/esquema.sql`.
 
+**También base:** `lib/dolar.ts`, `lib/precio.ts`, `components/Dolar.tsx`, `scripts/dolar.mjs`.
+
 **Del cliente:** `lib/cliente.ts` (datos, tipos y piezas), `public/img`, el logo (`components/Logo.tsx`, `app/icon.svg`), las páginas, `app/globals.css`, y el nombre del repo en `scripts/publicar.sh`.
+
+## Precios en dólares
+
+Precio = (gramos × US$ por gramo + extra en US$) × dólar del día, redondeado para arriba. `.github/workflows/dolar.yml` guarda la cotización cada mañana en la rama `datos` y la web la usa desde las 8:00. Los valores iniciales de `lib/cliente.ts` son ficticios.
 
 ## Conectar Supabase
 

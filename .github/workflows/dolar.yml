@@ -1,0 +1,32 @@
+name: Dólar del día
+# GitHub suele atrasar los horarios: se intenta varias veces desde las 7:07 (Argentina) y el
+# primero que anda guarda. La web lo empieza a usar a las 8:00 (lib/dolar.ts).
+on:
+  schedule:
+    - cron: '7 10 * * *'
+    - cron: '37 10 * * *'
+    - cron: '7 11 * * *'
+    - cron: '7 13 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/dolar.mjs, .github/workflows/dolar.yml]
+permissions:
+  contents: write
+concurrency: dolar
+jobs:
+  guardar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guardar en la rama datos
+        run: |
+          if git fetch origin datos; then git worktree add -B datos /tmp/datos FETCH_HEAD
+          else git worktree add --orphan -b datos /tmp/datos; fi
+          node scripts/dolar.mjs /tmp/datos/dolar.json
+          cd /tmp/datos
+          git add dolar.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Dólar del día"
+          git push origin datos
