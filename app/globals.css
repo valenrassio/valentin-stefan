@@ -138,6 +138,10 @@ h1, h2 { margin: 0; font-family: var(--f-titulos), sans-serif; font-weight: 400;
 .alianzas input { width: 100%; min-height: 46px; padding: 12px 0; border: 0; border-bottom: 1px solid; background: none; font-size: 16px; }
 .alianzas input::placeholder { color: #b4b4b4; }
 .alianzas .opciones [aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+.alianzas-modelos { display: grid; gap: 18px; }
+.alianzas .elegir .sin-foto { background: #1f1f1f; }
+.alianzas .elegir [aria-pressed="true"] { outline-color: #fff; }
+.alianzas .elegir [aria-pressed="true"] span { background: #fff; color: #000; }
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 14px; }
 .mensaje { background: #fff; color: #000; padding: 28px clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; font-size: 17px; }
 .mensaje > div { flex: 1 1 340px; min-width: 0; overflow-wrap: anywhere; }
@@ -243,6 +247,14 @@ h1, h2 { margin: 0; font-family: var(--f-titulos), sans-serif; font-weight: 400;
 .p-texto { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
 .p-form input[type="color"] { padding: 4px; }
 .p-solo { max-width: 560px; }
+.p-tildes { border: 0; margin: 0; padding: 0; }
+.p-tildes legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
+.p-form .p-tildes label { display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid #dedede; font-weight: 400; cursor: pointer; }
+.p-form .p-tildes input { width: 22px; min-height: 22px; height: 22px; flex-shrink: 0; padding: 0; accent-color: #000; }
+.p-tildes img { width: 36px; height: 44px; flex-shrink: 0; }
+.p-tildes small { display: block; font-size: 13px; color: #595959; }
+.p-aparte { margin-top: 44px; }
+.p-titulo h2 { font-size: 24px; text-transform: none; letter-spacing: 0; }
 .p-ingreso { max-width: 400px; margin: 12vh auto; }
 .p-ingreso h1 { font-size: 26px; text-transform: none; letter-spacing: 0; }
 

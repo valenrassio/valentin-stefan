@@ -1,18 +1,17 @@
 'use client'
 import Link from 'next/link'
-import { COLECCIONES } from '@/lib/cliente'
-import { foto } from '@/lib/datos'
+import { foto, urlColeccion } from '@/lib/datos'
 import { useTienda } from '@/lib/tienda'
 import Tarjeta from './Tarjeta'
 
 /** Las colecciones que tienen alguna pieza a la vista. */
 export function Lista({ menos }: { menos?: string }) {
-  const { joyas } = useTienda()
-  const con = COLECCIONES.filter((c) => c.slug !== menos && joyas.some((x) => x.visible && x.coleccion === c.slug))
+  const { joyas, ajustes } = useTienda()
+  const con = ajustes.colecciones.filter((c) => c.visible && c.slug !== menos && joyas.some((x) => x.visible && x.coleccion === c.slug))
   return (
     <div className="colecciones">
       {con.map((c, i) => (
-        <Link key={c.slug} href={`/coleccion/${c.slug}/`} data-ap="foto" style={{ '--i': i } as React.CSSProperties}>
+        <Link key={c.slug} href={urlColeccion(c.slug)} data-ap="foto" style={{ '--i': i } as React.CSSProperties}>
           <div className="recorte"><img src={foto(c.img)} alt="" loading="lazy" /></div><h3>{c.nombre}</h3><p>{c.frase}</p>
         </Link>
       ))}
@@ -21,8 +20,9 @@ export function Lista({ menos }: { menos?: string }) {
 }
 
 export default function Coleccion({ slug }: { slug: string }) {
-  const { joyas } = useTienda()
-  const c = COLECCIONES.find((x) => x.slug === slug)!
+  const { joyas, ajustes } = useTienda()
+  const c = ajustes.colecciones.find((x) => x.slug === slug && x.visible)
+  if (!c) return <p className="vacio">Esta colección no está disponible. <Link href="/colecciones/">Ver las colecciones</Link></p>
   const piezas = joyas.filter((x) => x.visible && x.coleccion === slug)
   return (
     <>

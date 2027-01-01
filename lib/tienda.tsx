@@ -98,7 +98,8 @@ export function ProveedorTienda({ children }: { children: React.ReactNode }) {
       if (ok) await recargar()
       return ok
     }
-    const n = joyas.some((y) => y.id === x.id) ? joyas.map((y) => (y.id === x.id ? x : y)) : [x, ...joyas]
+    const van = leer(CLAVE.joyas, joyas).map(completar) // lo último guardado: puede venir otra justo antes
+    const n = van.some((y) => y.id === x.id) ? van.map((y) => (y.id === x.id ? x : y)) : [x, ...van]
     const ok = guardar(CLAVE.joyas, n)
     if (ok) setJoyas(n)
     return ok

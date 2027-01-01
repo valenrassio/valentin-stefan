@@ -58,7 +58,8 @@ export async function escribirAjustes(a: Ajustes): Promise<boolean> {
     const b = await base()
     const medida: Ajustes['medida'] = {}
     for (const [k, lista] of Object.entries(a.medida)) medida[k] = await Promise.all(lista.map(async (o) => ({ ...o, img: await subirFoto(b, o.img) })))
-    const datos = { ...a, medida, portadaImg: await subirFoto(b, a.portadaImg), joyeroImg: await subirFoto(b, a.joyeroImg) }
+    const colecciones = await Promise.all(a.colecciones.map(async (c) => ({ ...c, img: await subirFoto(b, c.img) })))
+    const datos = { ...a, medida, colecciones, portadaImg: await subirFoto(b, a.portadaImg), joyeroImg: await subirFoto(b, a.joyeroImg), alianzasImg: await subirFoto(b, a.alianzasImg) }
     const { data, error } = await b.from('ajustes').upsert({ id: 1, datos }).select('id')
     return !error && data.length === 1
   } catch {

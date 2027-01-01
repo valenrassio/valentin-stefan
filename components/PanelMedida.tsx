@@ -5,10 +5,11 @@ import { useTienda } from '@/lib/tienda'
 import BotonFoto, { NO_GUARDO } from './BotonFoto'
 
 // Las opciones de la página "A medida": agregar, ocultar, cambiar nombre y foto.
-export default function PanelMedida() {
+// Con "solo" muestra una única lista, para usarla dentro de otra sección.
+export default function PanelMedida({ solo, titulo = 'A medida' }: { solo?: string; titulo?: string }) {
   const { ajustes, guardarAjustes } = useTienda()
   const { medida } = ajustes
-  const [lista, setLista] = useState('pieza')
+  const [lista, setLista] = useState(solo ?? 'pieza')
   const [borrador, setBorrador] = useState<OpcionMedida | null>(null)
   const [nota, setNota] = useState('')
   const [yendo, setYendo] = useState(false)
@@ -45,10 +46,10 @@ export default function PanelMedida() {
   }
   return (
     <>
-      <div className="p-titulo"><h1>A medida</h1>
+      <div className="p-titulo">{solo ? <h2>{titulo}</h2> : <h1>{titulo}</h1>}
         <button className="boton" onClick={() => abrir({ id: `op-${Date.now()}`, nombre: '', img: '', visible: true })}>Agregar opción</button></div>
-      <label className="p-cual">Qué lista querés cambiar
-        <select value={lista} disabled={yendo} onChange={(e) => { setLista(e.target.value); abrir(null) }}>{listas.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
+      {!solo && <label className="p-cual">Qué lista querés cambiar
+        <select value={lista} disabled={yendo} onChange={(e) => { setLista(e.target.value); abrir(null) }}>{listas.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>}
       <div className="p-cuerpo">
         {opciones.length ? <ul className="p-lista">
           {opciones.map((o) => (

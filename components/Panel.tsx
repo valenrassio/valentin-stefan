@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { cliente, COLECCIONES, TIPOS } from '@/lib/cliente'
+import { cliente, TIPOS } from '@/lib/cliente'
 import { foto, type Joya, type Metal, type Tipo } from '@/lib/datos'
 import { conSupabase, entrar, esAdmin, salir } from '@/lib/supabase'
 import { hacerCuenta } from '@/lib/precio'
@@ -9,6 +9,8 @@ import { useTienda } from '@/lib/tienda'
 import BotonFoto, { NO_GUARDO } from './BotonFoto'
 import Dolar, { CuentaTexto } from './Dolar'
 import Logo from './Logo'
+import PanelAlianzas from './PanelAlianzas'
+import PanelColecciones from './PanelColecciones'
 import PanelMedida from './PanelMedida'
 
 const decimal = (s: string) => s.replace(/[^\d.,]/g, '')
@@ -54,7 +56,7 @@ function Joyas() {
             <div className="p-form-foto">{borrador.img ? <img src={foto(borrador.img)} alt="" /> : <div>Sin foto</div>}<BotonFoto lado={1000} alElegir={(img) => cambiar({ img })} /></div>
             <label>Nombre<input required value={borrador.nombre} onChange={(e) => cambiar({ nombre: e.target.value })} /></label>
             <label>Tipo<select value={borrador.tipo} onChange={(e) => cambiar({ tipo: e.target.value as Tipo })}>{TIPOS.map((t) => <option key={t}>{t}</option>)}</select></label>
-            <label>Colección<select value={borrador.coleccion ?? ''} onChange={(e) => cambiar({ coleccion: e.target.value })}><option value="">Ninguna</option>{COLECCIONES.map((c) => <option key={c.slug} value={c.slug}>{c.nombre}</option>)}</select></label>
+            <label>Colección<select value={borrador.coleccion ?? ''} onChange={(e) => cambiar({ coleccion: e.target.value })}><option value="">Ninguna</option>{ajustes.colecciones.map((c) => <option key={c.slug} value={c.slug}>{c.nombre}</option>)}</select></label>
             <label>Material<input value={borrador.material} onChange={(e) => cambiar({ material: e.target.value })} placeholder="Ej: Plata" /></label>
             <label>Precio<select value={borrador.modo} onChange={(e) => cambiar({ modo: e.target.value as Joya['modo'] })}><option value="dolar">Sigue al dólar</option><option value="fijo">Fijo en pesos</option><option value="consultar">Consultar precio</option></select></label>
             {borrador.modo === 'fijo' && <label>Precio en pesos<input inputMode="numeric" required value={borrador.precio} onChange={(e) => cambiar({ precio: e.target.value.replace(/\D/g, '') })} /></label>}
@@ -105,7 +107,7 @@ function AjustesForm({ que }: { que: 'portada' | 'joyero' | 'contacto' }) {
   )
 }
 
-const SECCIONES = [['joyas', 'Joyas'], ['dolar', 'Dólar y precios'], ['medida', 'A medida'], ['portada', 'Portada'], ['joyero', 'El joyero'], ['contacto', 'Horarios y contacto']] as const
+const SECCIONES = [['joyas', 'Joyas'], ['dolar', 'Dólar y precios'], ['colecciones', 'Colecciones'], ['alianzas', 'Alianzas'], ['medida', 'A medida'], ['portada', 'Portada'], ['joyero', 'El joyero'], ['contacto', 'Horarios y contacto']] as const
 
 function Ingreso({ alEntrar }: { alEntrar: () => void }) {
   const [error, setError] = useState('')
@@ -151,7 +153,7 @@ function Adentro({ alSalir }: { alSalir: () => void }) {
       </aside>
       <main>
         {conSupabase ? <p className="p-muestra"><button onClick={alSalir}>Salir</button></p> : <p className="p-muestra">Panel de muestra: los cambios se ven solo en este dispositivo. <button onClick={() => { if (confirm('¿Volver todo a como estaba al principio?')) { volverAlInicio(); location.reload() } }}>Volver al inicio</button></p>}
-        {seccion === 'joyas' ? <Joyas /> : seccion === 'dolar' ? <Dolar noGuardo={NO_GUARDO} /> : seccion === 'medida' ? <PanelMedida /> : <AjustesForm key={seccion} que={seccion} />}
+        {seccion === 'joyas' ? <Joyas /> : seccion === 'dolar' ? <Dolar noGuardo={NO_GUARDO} /> : seccion === 'colecciones' ? <PanelColecciones /> : seccion === 'alianzas' ? <PanelAlianzas /> : seccion === 'medida' ? <PanelMedida /> : <AjustesForm key={seccion} que={seccion} />}
       </main>
     </div>
   )

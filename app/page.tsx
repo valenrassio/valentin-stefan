@@ -43,8 +43,8 @@ export default function Inicio() {
       </section>
       <Fila titulo="Aros" joyas={deTipo('Aros')} href="/joyas/aros/" />
       <Link href="/alianzas/" className="banda oscura" data-ap="foto">
-        <div className="recorte"><img src={foto('/img/alianzas-ancha.jpg')} alt="" loading="lazy" style={{ objectPosition: '50% 60%' }} /></div>
-        <span>Alianzas</span>
+        <div className="recorte"><img src={foto(ajustes.alianzasImg)} alt="" loading="lazy" style={{ objectPosition: '50% 60%' }} /></div>
+        <span>{ajustes.alianzasTitulo}</span>
       </Link>
       <section className="llamado regalo">
         <h2 data-ap>Para regalar</h2>

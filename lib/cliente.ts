@@ -20,10 +20,10 @@ export const cliente = {
 export const TIPOS = ['Anillos', 'Alianzas', 'Aros', 'Collares', 'Pulseras', 'Dijes'] as const
 
 // Agrupan piezas que ya existen. Nombres y frases propuestos: los confirma el dueño.
-export const COLECCIONES = [
-  { slug: 'naturaleza', nombre: 'Naturaleza', frase: 'Un elefante, una víbora, una rosa.', img: '/img/vibora.jpg' },
-  { slug: 'pasiones', nombre: 'Pasiones', frase: 'La música, la bici, una buena mano de cartas.', img: '/img/clave-de-sol.jpg' },
-  { slug: 'perlas', nombre: 'Perlas', frase: 'En fila o de a una.', img: '/img/aros-perla.jpg' },
+const colecciones: Ajustes['colecciones'] = [
+  { slug: 'naturaleza', nombre: 'Naturaleza', frase: 'Un elefante, una víbora, una rosa.', img: '/img/vibora.jpg', visible: true },
+  { slug: 'pasiones', nombre: 'Pasiones', frase: 'La música, la bici, una buena mano de cartas.', img: '/img/clave-de-sol.jpg', visible: true },
+  { slug: 'perlas', nombre: 'Perlas', frase: 'En fila o de a una.', img: '/img/aros-perla.jpg', visible: true },
 ]
 
 const o = (id: string, nombre: string, img = '', color?: string): OpcionMedida => ({ id, nombre, img: img && `/img/${img}.jpg`, visible: true, ...(color && { color }) })
@@ -57,6 +57,8 @@ export const ajustesIniciales: Ajustes = {
   horarios: '',
   portadaTitulo: 'Collares con dijes',
   portadaImg: '/img/portada.jpg',
+  alianzasTitulo: 'Alianzas',
+  alianzasImg: '/img/alianzas-ancha.jpg',
   joyeroTitulo: 'Valentín Stefan',
   joyeroTexto: 'Diseña y fabrica joyas en Villa de Merlo, San Luis.\n\nTrabaja en plata y en oro, y hace piezas a medida a partir de una foto, un dibujo o una idea.',
   joyeroImg: '/img/rosa.jpg', // hasta tener una foto de él trabajando
@@ -65,6 +67,7 @@ export const ajustesIniciales: Ajustes = {
   usdOro: '160',
   redondeo: '100',
   medida,
+  colecciones,
 }
 
 const j = (id: string, nombre: string, tipo: Joya['tipo'], material: string, img: string, extra: Partial<Joya> = {}): Joya => ({
