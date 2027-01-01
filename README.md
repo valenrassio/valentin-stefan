@@ -22,6 +22,10 @@ Precio = (gramos × US$ por gramo + extra en US$) × dólar del día, redondeado
 
 Las opciones (pieza, estilos, metal, terminación, piedra) se editan en el panel y se guardan en `ajustes.datos.medida`. Las iniciales están en `lib/cliente.ts` y son de ejemplo; ahí también está qué se pregunta según la pieza (`piezasMedida`).
 
+## Colecciones, joyero y regalos
+
+Las colecciones están en `COLECCIONES` (`lib/cliente.ts`); en el panel se elige a cuál pertenece cada joya. El texto y la foto de "El joyero" se editan en el panel. "Regalos" arma los rangos con los precios del día.
+
 ## Conectar Supabase
 
 Cada cliente va en su propio proyecto; nunca se comparte entre clientes.

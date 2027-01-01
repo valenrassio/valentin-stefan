@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { cliente, TIPOS } from '@/lib/cliente'
+import { cliente, COLECCIONES, TIPOS } from '@/lib/cliente'
 import { foto, type Joya, type Metal, type Tipo } from '@/lib/datos'
 import { conSupabase, entrar, esAdmin, salir } from '@/lib/supabase'
 import { hacerCuenta } from '@/lib/precio'
@@ -54,6 +54,7 @@ function Joyas() {
             <div className="p-form-foto">{borrador.img ? <img src={foto(borrador.img)} alt="" /> : <div>Sin foto</div>}<BotonFoto lado={1000} alElegir={(img) => cambiar({ img })} /></div>
             <label>Nombre<input required value={borrador.nombre} onChange={(e) => cambiar({ nombre: e.target.value })} /></label>
             <label>Tipo<select value={borrador.tipo} onChange={(e) => cambiar({ tipo: e.target.value as Tipo })}>{TIPOS.map((t) => <option key={t}>{t}</option>)}</select></label>
+            <label>Colección<select value={borrador.coleccion ?? ''} onChange={(e) => cambiar({ coleccion: e.target.value })}><option value="">Ninguna</option>{COLECCIONES.map((c) => <option key={c.slug} value={c.slug}>{c.nombre}</option>)}</select></label>
             <label>Material<input value={borrador.material} onChange={(e) => cambiar({ material: e.target.value })} placeholder="Ej: Plata" /></label>
             <label>Precio<select value={borrador.modo} onChange={(e) => cambiar({ modo: e.target.value as Joya['modo'] })}><option value="dolar">Sigue al dólar</option><option value="fijo">Fijo en pesos</option><option value="consultar">Consultar precio</option></select></label>
             {borrador.modo === 'fijo' && <label>Precio en pesos<input inputMode="numeric" required value={borrador.precio} onChange={(e) => cambiar({ precio: e.target.value.replace(/\D/g, '') })} /></label>}
@@ -74,7 +75,7 @@ function Joyas() {
   )
 }
 
-function AjustesForm({ que }: { que: 'portada' | 'contacto' }) {
+function AjustesForm({ que }: { que: 'portada' | 'joyero' | 'contacto' }) {
   const { ajustes, guardarAjustes } = useTienda()
   const [b, setB] = useState(ajustes)
   const [nota, setNota] = useState('')
@@ -82,12 +83,17 @@ function AjustesForm({ que }: { que: 'portada' | 'contacto' }) {
   const cambiar = (c: Partial<typeof b>) => { setB({ ...b, ...c }); setNota('') }
   return (
     <>
-      <div className="p-titulo"><h1>{que === 'portada' ? 'Portada' : 'Horarios y contacto'}</h1></div>
+      <div className="p-titulo"><h1>{SECCIONES.find(([id]) => id === que)![1]}</h1></div>
       <form className="p-form p-solo" onSubmit={async (e) => { e.preventDefault(); setNota('Guardando…'); setNota((await guardarAjustes(b)) ? 'Cambios guardados.' : NO_GUARDO) }}>
         {que === 'portada' ? <>
           <img className="p-portada" src={foto(b.portadaImg)} alt="" />
           <BotonFoto lado={1800} alElegir={(portadaImg) => cambiar({ portadaImg })} />
           <label>Título<input required value={b.portadaTitulo} onChange={(e) => cambiar({ portadaTitulo: e.target.value })} /></label>
+        </> : que === 'joyero' ? <>
+          <img className="p-portada" src={foto(b.joyeroImg)} alt="" />
+          <BotonFoto lado={1400} alElegir={(joyeroImg) => cambiar({ joyeroImg })} />
+          <label>Nombre<input required value={b.joyeroTitulo} onChange={(e) => cambiar({ joyeroTitulo: e.target.value })} /></label>
+          <label>Su historia<textarea rows={9} value={b.joyeroTexto} onChange={(e) => cambiar({ joyeroTexto: e.target.value })} /></label>
         </> : <>
           <label>WhatsApp, con código de país<input inputMode="tel" value={b.whatsapp} onChange={(e) => cambiar({ whatsapp: e.target.value })} placeholder="Ej: +54 9 2656 000000" /></label>
           <label>Días y horarios<textarea rows={3} value={b.horarios} onChange={(e) => cambiar({ horarios: e.target.value })} /></label>
@@ -99,7 +105,7 @@ function AjustesForm({ que }: { que: 'portada' | 'contacto' }) {
   )
 }
 
-const SECCIONES = [['joyas', 'Joyas'], ['dolar', 'Dólar y precios'], ['medida', 'A medida'], ['portada', 'Portada'], ['contacto', 'Horarios y contacto']] as const
+const SECCIONES = [['joyas', 'Joyas'], ['dolar', 'Dólar y precios'], ['medida', 'A medida'], ['portada', 'Portada'], ['joyero', 'El joyero'], ['contacto', 'Horarios y contacto']] as const
 
 function Ingreso({ alEntrar }: { alEntrar: () => void }) {
   const [error, setError] = useState('')

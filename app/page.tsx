@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import { Lista } from '@/components/Colecciones'
 import { Fila } from '@/components/Tarjeta'
 import { foto } from '@/lib/datos'
 import { useTienda } from '@/lib/tienda'
@@ -30,16 +31,26 @@ export default function Inicio() {
           </Link>
         ))}
       </section>
+      <section className="bloque"><div className="fila-cabeza" data-ap><h2>Colecciones</h2><Link href="/colecciones/">Ver todas</Link></div><Lista /></section>
       <Fila titulo="Dijes" joyas={deTipo('Dijes')} href="/joyas/dijes/" />
       <Link href="/joya/negro-y-plateado/" className="banda" data-ap="foto">
         <div className="recorte"><img src={foto('/img/negro-plateado-ancha.jpg')} alt="" loading="lazy" style={{ objectPosition: '50% 100%' }} /></div>
         <span>Negro y plateado</span>
       </Link>
+      <section className="partida">
+        <div className="recorte" data-ap="foto"><img src={foto(ajustes.joyeroImg)} alt="" loading="lazy" /></div>
+        <div className="partida-texto"><p data-ap>El joyero</p><h2 data-ap>{ajustes.joyeroTitulo}</h2><p data-ap>{ajustes.joyeroTexto.split('\n')[0]}</p><Link href="/joyero/" className="subrayado" data-ap>Conocerlo</Link></div>
+      </section>
       <Fila titulo="Aros" joyas={deTipo('Aros')} href="/joyas/aros/" />
       <Link href="/alianzas/" className="banda oscura" data-ap="foto">
         <div className="recorte"><img src={foto('/img/alianzas-ancha.jpg')} alt="" loading="lazy" style={{ objectPosition: '50% 60%' }} /></div>
         <span>Alianzas</span>
       </Link>
+      <section className="llamado regalo">
+        <h2 data-ap>Para regalar</h2>
+        <p data-ap>Todas las piezas, ordenadas por precio.</p>
+        <Link href="/regalos/" className="boton linea" data-ap>Ver regalos</Link>
+      </section>
       <section className="llamado">
         <h2 data-ap>Joyas a medida</h2>
         <p data-ap style={{ '--i': 1 } as React.CSSProperties}>Mandanos una foto o un dibujo y te pasamos presupuesto.</p>

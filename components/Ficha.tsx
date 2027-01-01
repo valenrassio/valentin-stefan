@@ -36,7 +36,7 @@ export default function Ficha({ id }: { id: string }) {
           </div>
           <div className="pliegues" data-ap style={{ '--i': 2 } as React.CSSProperties}>
             {joya.detalle && <details open><summary>Detalle</summary><p>{joya.detalle}</p></details>}
-            <details><summary>Verlo en el local</summary><p>{cliente.direccion}. {cliente.referencia}.</p></details>
+            <details><summary>Cuidados y medidas</summary><p>Cómo limpiarla, guardarla y tomar la medida, en <Link href="/cuidados/">esta guía</Link>.</p></details>
             <details><summary>Pedir algo parecido</summary><p>Si te gusta la idea pero querés otra forma o medida, lo podemos hacer <Link href="/a-medida/">a medida</Link>.</p></details>
           </div>
         </div>

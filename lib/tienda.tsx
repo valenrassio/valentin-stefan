@@ -30,9 +30,10 @@ function guardar(clave: string, valor: unknown): boolean {
 
 // Lo guardado antes de los precios en dólares no trae esos campos: se completan.
 const inicial = new Map(joyasIniciales.map((x) => [x.id, x]))
-const completar = (x: Joya): Joya => {
+const completar = (j: Joya): Joya => {
+  const i = inicial.get(j.id)
+  const x = { ...j, coleccion: j.coleccion ?? i?.coleccion }
   if (x.modo) return x
-  const i = inicial.get(x.id)
   return { ...x, modo: x.precio ? 'fijo' : (i?.modo ?? 'consultar'), metal: i?.metal ?? 'Plata', gramos: i?.gramos ?? '', gramosOro: i?.gramosOro, extraUsd: i?.extraUsd }
 }
 

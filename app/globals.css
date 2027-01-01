@@ -171,6 +171,32 @@ h1, h2 { margin: 0; font-family: var(--f-titulos), sans-serif; font-weight: 400;
 .resumen dt { color: #595959; }
 .resumen dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
 
+/* ---- Colecciones, el joyero, regalos y cuidados ---- */
+.bloque { padding: 88px var(--margen); }
+.bloque h1, .bloque > h2 { font-size: clamp(28px, 3.4vw, 48px); margin-bottom: 32px; }
+.bloque dl + h2 { margin-top: 80px; }
+.bloque .fila-cabeza { padding-inline: 0; }
+.bloque > p { max-width: 38em; font-size: 17px; }
+.colecciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 8px; }
+.colecciones img { aspect-ratio: 4 / 5; }
+.colecciones h3, .pasos h3 { margin: 20px 0 6px; font: 400 24px/1.1 var(--f-titulos), sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+.partida { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #000; color: #fff; }
+.partida + .grilla { padding-top: 8px; }
+.partida img { height: 100%; max-height: 760px; aspect-ratio: 1; }
+.partida-texto { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; padding: 56px clamp(16px, 6vw, 100px); }
+.partida-texto h1, .partida-texto h2 { font-weight: 300; font-size: clamp(36px, 4.6vw, 72px); line-height: 1; overflow-wrap: anywhere; }
+.partida-texto h1 + p, .partida-texto h2 + p { font-size: 17px; max-width: 30em; }
+.partida.alta { border-bottom: 1px solid #3a3a3a; }
+.grilla.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 0; }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; }
+.pasos li { border-top: 1px solid; }
+.pasos p { max-width: 26em; }
+.llamado.regalo { background: #f2f2f2; margin-top: 8px; }
+.guia-lista { margin: 40px 0; }
+.guia-lista > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 40px; padding: 24px 0; border-top: 1px solid #c8c8c8; }
+.guia-lista dt { font: 400 22px/1.2 var(--f-titulos), sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+.guia-lista dd { margin: 0; max-width: 40em; }
+
 /* ---- Panel: pensado primero para el celular ---- */
 .panel { min-height: 100vh; background: #f5f5f5; font-size: 14px; }
 .panel aside { background: #000; color: #efefef; padding: 18px 16px 12px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; }
@@ -259,9 +285,17 @@ h1, h2 { margin: 0; font-family: var(--f-titulos), sans-serif; font-weight: 400;
   .tarjeta:hover .tarjeta-foto a { transform: scale(1.04); }
 }
 
-@media (max-width: 860px) {
-  .menu, .solo-ancho { display: none; }
+@media (max-width: 1280px) { .menu { gap: 20px; } }
+@media (max-width: 1150px) {
+  .menu { display: none; }
   .menu-boton, .menu-celu { display: flex; }
+}
+@media (max-width: 860px) {
+  .bloque { padding-block: 64px; }
+  .colecciones, .partida, .pasos, .guia-lista > div { grid-template-columns: minmax(0, 1fr); }
+  .grilla.tres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .partida-texto { padding-block: 44px 56px; }
+  .solo-ancho { display: none; }
   .marca span { font-size: 15px; }
   .portada-texto { position: static; padding: 24px 16px 36px; }
   .portada-foto img { height: 118vw; object-position: 80% 50%; }

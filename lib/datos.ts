@@ -19,6 +19,7 @@ export type Joya = {
   gramosOro?: string // si la pieza de plata también se hace en oro
   extraUsd?: string // piedras, mano de obra
   detalle?: string
+  coleccion?: string // slug de COLECCIONES; '' = ninguna
   destacada?: boolean // ocupa doble lugar en el catálogo
   ancha?: string // foto apaisada, para la franja de todo el ancho
   galeria?: string[]
@@ -34,6 +35,9 @@ export type Ajustes = {
   horarios: string
   portadaTitulo: string
   portadaImg: string
+  joyeroTitulo: string
+  joyeroTexto: string
+  joyeroImg: string
   dolarTipo: TipoDolar
   usdPlata: string // US$ por gramo
   usdOro: string

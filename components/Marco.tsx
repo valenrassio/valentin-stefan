@@ -6,7 +6,7 @@ import { cliente } from '@/lib/cliente'
 import { useTienda } from '@/lib/tienda'
 import Logo from './Logo'
 
-const MENU = [['/joyas/', 'Joyas'], ['/alianzas/', 'Alianzas'], ['/a-medida/', 'A medida']]
+const MENU = [['/joyas/', 'Joyas'], ['/colecciones/', 'Colecciones'], ['/alianzas/', 'Alianzas'], ['/a-medida/', 'A medida'], ['/joyero/', 'El joyero']]
 const MAPA = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cliente.direccion)}`
 const HOLA = `${cliente.saludo} te escribo desde la web.`
 
@@ -45,6 +45,11 @@ export default function Marco({ children }: { children: React.ReactNode }) {
       <main>{children}</main>
       <footer className="pie">
         <div className="pie-marca" data-ap><Logo alto={74} /><span>{cliente.marca}<br />{cliente.rubro}</span></div>
+        <div data-ap>
+          <Link href="/regalos/">Regalos</Link>
+          <Link href="/cuidados/">Cuidados y medidas</Link>
+          <Link href="/joyero/">El joyero</Link>
+        </div>
         <div data-ap>
           <a href={MAPA} target="_blank" rel="noopener">{cliente.direccion}</a>
           <span>{cliente.referencia}</span>

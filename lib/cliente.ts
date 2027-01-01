@@ -19,6 +19,13 @@ export const cliente = {
 
 export const TIPOS = ['Anillos', 'Alianzas', 'Aros', 'Collares', 'Pulseras', 'Dijes'] as const
 
+// Agrupan piezas que ya existen. Nombres y frases propuestos: los confirma el dueño.
+export const COLECCIONES = [
+  { slug: 'naturaleza', nombre: 'Naturaleza', frase: 'Un elefante, una víbora, una rosa.', img: '/img/vibora.jpg' },
+  { slug: 'pasiones', nombre: 'Pasiones', frase: 'La música, la bici, una buena mano de cartas.', img: '/img/clave-de-sol.jpg' },
+  { slug: 'perlas', nombre: 'Perlas', frase: 'En fila o de a una.', img: '/img/aros-perla.jpg' },
+]
+
 const o = (id: string, nombre: string, img = '', color?: string): OpcionMedida => ({ id, nombre, img: img && `/img/${img}.jpg`, visible: true, ...(color && { color }) })
 
 // OPCIONES DE EJEMPLO: el dueño las corrige en el panel, sección "A medida".
@@ -50,6 +57,9 @@ export const ajustesIniciales: Ajustes = {
   horarios: '',
   portadaTitulo: 'Collares con dijes',
   portadaImg: '/img/portada.jpg',
+  joyeroTitulo: 'Valentín Stefan',
+  joyeroTexto: 'Diseña y fabrica joyas en Villa de Merlo, San Luis.\n\nTrabaja en plata y en oro, y hace piezas a medida a partir de una foto, un dibujo o una idea.',
+  joyeroImg: '/img/rosa.jpg', // hasta tener una foto de él trabajando
   dolarTipo: 'blue',
   usdPlata: '6', // PRECIOS FICTICIOS: faltan los reales
   usdOro: '160',
@@ -63,16 +73,16 @@ const j = (id: string, nombre: string, tipo: Joya['tipo'], material: string, img
 
 // Los gramos y los extras en dólares también son ficticios, igual que el metal de las que no dicen "Plata".
 export const joyasIniciales: Joya[] = [
-  j('elefante', 'Elefante', 'Dijes', '', 'elefante', { gramos: '28', destacada: true }),
+  j('elefante', 'Elefante', 'Dijes', '', 'elefante', { coleccion: 'naturaleza', gramos: '28', destacada: true }),
   j('argollas-trenzadas', 'Argollas trenzadas', 'Aros', 'Plata', 'argollas-trenzadas', { gramos: '7' }),
   j('anillo-piedra-celeste', 'Anillo piedra celeste', 'Anillos', '', 'anillo-celeste', { gramos: '3,5', extraUsd: '25' }),
   j('aros-largos-con-piedra', 'Aros largos con piedra', 'Aros', 'Plata', 'aros-largos', { gramos: '5', extraUsd: '18' }),
-  j('pulsera-de-perlas', 'Pulsera de perlas', 'Pulseras', '', 'pulsera-perlas', { gramos: '4', extraUsd: '20' }),
-  j('vibora', 'Víbora', 'Dijes', '', 'vibora', { gramos: '6', extraUsd: '22', destacada: true }),
+  j('pulsera-de-perlas', 'Pulsera de perlas', 'Pulseras', '', 'pulsera-perlas', { coleccion: 'perlas', gramos: '4', extraUsd: '20' }),
+  j('vibora', 'Víbora', 'Dijes', '', 'vibora', { coleccion: 'naturaleza', gramos: '6', extraUsd: '22', destacada: true }),
   j('aros-gota', 'Aros gota', 'Aros', 'Plata', 'aros-gota', { gramos: '8' }),
-  j('clave-de-sol', 'Clave de sol', 'Dijes', 'Plata', 'clave-de-sol', { gramos: '4', extraUsd: '12' }),
-  j('rosa', 'Rosa', 'Dijes', '', 'rosa', { gramos: '14' }),
-  j('aros-de-perla', 'Aros de perla', 'Aros', 'Plata', 'aros-perla', { gramos: '6', extraUsd: '15' }),
+  j('clave-de-sol', 'Clave de sol', 'Dijes', 'Plata', 'clave-de-sol', { coleccion: 'pasiones', gramos: '4', extraUsd: '12' }),
+  j('rosa', 'Rosa', 'Dijes', '', 'rosa', { coleccion: 'naturaleza', gramos: '14' }),
+  j('aros-de-perla', 'Aros de perla', 'Aros', 'Plata', 'aros-perla', { coleccion: 'perlas', gramos: '6', extraUsd: '15' }),
   j('negro-y-plateado', 'Conjunto negro y plateado', 'Collares', 'Collar y aros', 'negro-plateado', {
     gramos: '22', extraUsd: '15',
     destacada: true,
@@ -80,9 +90,9 @@ export const joyasIniciales: Joya[] = [
     partes: ['Conjunto', 'Solo collar', 'Solo aros'],
     detalle: 'Dije rectangular con relieve plateado sobre fondo negro. Los aros repiten el mismo diseño en chico.',
   }),
-  j('bicicleta', 'Bicicleta', 'Dijes', 'Plata', 'bicicleta', { gramos: '5', extraUsd: '14' }),
+  j('bicicleta', 'Bicicleta', 'Dijes', 'Plata', 'bicicleta', { coleccion: 'pasiones', gramos: '5', extraUsd: '14' }),
   j('aros-corazon-con-piedra', 'Aros corazón con piedra', 'Aros', 'Plata', 'aros-corazon', { gramos: '4', extraUsd: '16' }),
-  j('escalera-real', 'Escalera real', 'Dijes', '', 'escalera-real', { gramos: '18', extraUsd: '30' }),
+  j('escalera-real', 'Escalera real', 'Dijes', '', 'escalera-real', { coleccion: 'pasiones', gramos: '18', extraUsd: '30' }),
   j('aros-colgantes-corazon', 'Aros colgantes corazón', 'Aros', '', 'aros-colgantes', { gramos: '3,5', extraUsd: '10' }),
   j('alianzas-clasicas', 'Alianzas clásicas', 'Alianzas', 'Plata u oro', 'alianzas', { gramos: '8', gramosOro: '12', pagina: '/alianzas/', destacada: true, ancha: '/img/alianzas-ancha.jpg' }),
 ]
