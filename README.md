@@ -16,7 +16,7 @@ Web en Next.js, exportada como sitio estático.
 
 ## Precios en dólares
 
-Precio = (gramos × US$ por gramo + extra en US$) × dólar del día, redondeado para arriba. `.github/workflows/dolar.yml` guarda la cotización cada mañana en la rama `datos` y la web la usa desde las 8:00. Los valores iniciales de `lib/cliente.ts` son ficticios.
+Precio = (gramos × US$ por gramo + extra en US$) × dólar del día, redondeado para arriba. `.github/workflows/dolar.yml` guarda la cotización durante la noche en la rama `datos` y la web la usa desde las 8:00. Si a esa hora no llegó, la web la busca directo en dolarapi. Los valores iniciales de `lib/cliente.ts` son ficticios.
 
 ## A medida
 

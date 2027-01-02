@@ -38,7 +38,8 @@ export function dolarGuardado(): DolarDia[] {
 }
 
 export async function leerDolar(): Promise<DolarDia[]> {
-  let dias = dolarGuardado()
+  const guardado = dolarGuardado()
+  let dias = guardado
   try {
     const r = await fetch(cliente.dolarUrl, { signal: AbortSignal.timeout(8000) })
     if (r.ok) {
@@ -46,8 +47,11 @@ export async function leerDolar(): Promise<DolarDia[]> {
       if (nuevos.length) dias = nuevos
     }
   } catch { /* sin conexión: queda el último guardado */ }
-  // Si el registro diario dejó de andar, se usa la cotización del momento.
-  if (!dias.length || Date.now() - desde(dias[0]) > 30 * HORA) {
+  // Si pasaron las 8 y el registro de hoy no llegó, se usa la cotización del momento.
+  const falta = () => !dias.length || Date.now() - desde(dias[0]) >= 24 * HORA
+  // La que ya se buscó hoy en este navegador se mantiene, para que el precio no cambie durante el día.
+  if (falta() && guardado.length) dias = [guardado[0], ...dias.filter((d) => d.dia !== guardado[0].dia)]
+  if (falta()) {
     const v = await dolarVivo()
     if (v) {
       const dia = new Date(Date.now() - 11 * HORA).toISOString().slice(0, 10) // el día argentino, contado desde las 8
