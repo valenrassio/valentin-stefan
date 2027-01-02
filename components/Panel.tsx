@@ -9,6 +9,7 @@ import { useTienda } from '@/lib/tienda'
 import BotonFoto, { NO_GUARDO } from './BotonFoto'
 import Dolar, { CuentaTexto } from './Dolar'
 import Logo from './Logo'
+import PanelAjustes from './PanelAjustes'
 import PanelAlianzas from './PanelAlianzas'
 import PanelColecciones from './PanelColecciones'
 import PanelMedida from './PanelMedida'
@@ -77,37 +78,7 @@ function Joyas() {
   )
 }
 
-function AjustesForm({ que }: { que: 'portada' | 'joyero' | 'contacto' }) {
-  const { ajustes, guardarAjustes } = useTienda()
-  const [b, setB] = useState(ajustes)
-  const [nota, setNota] = useState('')
-  useEffect(() => setB(ajustes), [ajustes])
-  const cambiar = (c: Partial<typeof b>) => { setB({ ...b, ...c }); setNota('') }
-  return (
-    <>
-      <div className="p-titulo"><h1>{SECCIONES.find(([id]) => id === que)![1]}</h1></div>
-      <form className="p-form p-solo" onSubmit={async (e) => { e.preventDefault(); setNota('Guardando…'); setNota((await guardarAjustes(b)) ? 'Cambios guardados.' : NO_GUARDO) }}>
-        {que === 'portada' ? <>
-          <img className="p-portada" src={foto(b.portadaImg)} alt="" />
-          <BotonFoto lado={1800} alElegir={(portadaImg) => cambiar({ portadaImg })} />
-          <label>Título<input required value={b.portadaTitulo} onChange={(e) => cambiar({ portadaTitulo: e.target.value })} /></label>
-        </> : que === 'joyero' ? <>
-          <img className="p-portada" src={foto(b.joyeroImg)} alt="" />
-          <BotonFoto lado={1400} alElegir={(joyeroImg) => cambiar({ joyeroImg })} />
-          <label>Nombre<input required value={b.joyeroTitulo} onChange={(e) => cambiar({ joyeroTitulo: e.target.value })} /></label>
-          <label>Su historia<textarea rows={9} value={b.joyeroTexto} onChange={(e) => cambiar({ joyeroTexto: e.target.value })} /></label>
-        </> : <>
-          <label>WhatsApp, con código de país<input inputMode="tel" value={b.whatsapp} onChange={(e) => cambiar({ whatsapp: e.target.value })} placeholder="Ej: +54 9 2656 000000" /></label>
-          <label>Días y horarios<textarea rows={3} value={b.horarios} onChange={(e) => cambiar({ horarios: e.target.value })} /></label>
-        </>}
-        <button className="boton">Guardar cambios</button>
-        <p role="status">{nota}</p>
-      </form>
-    </>
-  )
-}
-
-const SECCIONES = [['joyas', 'Joyas'], ['dolar', 'Dólar y precios'], ['colecciones', 'Colecciones'], ['alianzas', 'Alianzas'], ['medida', 'A medida'], ['portada', 'Portada'], ['joyero', 'El joyero'], ['contacto', 'Horarios y contacto']] as const
+const SECCIONES = [['joyas', 'Joyas'], ['dolar', 'Dólar y precios'], ['colecciones', 'Colecciones'], ['alianzas', 'Alianzas'], ['medida', 'A medida'], ['portada', 'Portada'], ['joyero', 'El joyero'], ['cuidados', 'Cuidados y medidas'], ['contacto', 'Horarios y contacto']] as const
 
 function Ingreso({ alEntrar }: { alEntrar: () => void }) {
   const [error, setError] = useState('')
@@ -153,7 +124,7 @@ function Adentro({ alSalir }: { alSalir: () => void }) {
       </aside>
       <main>
         {conSupabase ? <p className="p-muestra"><button onClick={alSalir}>Salir</button></p> : <p className="p-muestra">Panel de muestra: los cambios se ven solo en este dispositivo. <button onClick={() => { if (confirm('¿Volver todo a como estaba al principio?')) { volverAlInicio(); location.reload() } }}>Volver al inicio</button></p>}
-        {seccion === 'joyas' ? <Joyas /> : seccion === 'dolar' ? <Dolar noGuardo={NO_GUARDO} /> : seccion === 'colecciones' ? <PanelColecciones /> : seccion === 'alianzas' ? <PanelAlianzas /> : seccion === 'medida' ? <PanelMedida /> : <AjustesForm key={seccion} que={seccion} />}
+        {seccion === 'joyas' ? <Joyas /> : seccion === 'dolar' ? <Dolar noGuardo={NO_GUARDO} /> : seccion === 'colecciones' ? <PanelColecciones /> : seccion === 'alianzas' ? <PanelAlianzas /> : seccion === 'medida' ? <><PanelAjustes que="medida" /><div className="p-aparte"><PanelMedida titulo="Opciones para elegir" /></div></> : <PanelAjustes key={seccion} que={seccion} />}
       </main>
     </div>
   )

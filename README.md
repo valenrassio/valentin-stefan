@@ -24,7 +24,7 @@ Las opciones (pieza, estilos, metal, terminación, piedra) se editan en el panel
 
 ## Colecciones, joyero y regalos
 
-Las colecciones y la página Alianzas se editan en el panel (valores iniciales en `lib/cliente.ts`). El texto y la foto de "El joyero" se editan en el panel. "Regalos" arma los rangos con los precios del día.
+Las colecciones, la página Alianzas, las fotos del inicio y los textos de Cuidados se editan en el panel (valores iniciales en `lib/cliente.ts`). El texto y la foto de "El joyero" se editan en el panel. "Regalos" arma los rangos con los precios del día.
 
 ## Conectar Supabase
 

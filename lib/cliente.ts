@@ -66,6 +66,25 @@ export const ajustesIniciales: Ajustes = {
   usdPlata: '6', // PRECIOS FICTICIOS: faltan los reales
   usdOro: '160',
   redondeo: '100',
+  tiposImg: { Aros: '/img/argollas-trenzadas.jpg', Dijes: '/img/vibora.jpg', Anillos: '/img/anillo-celeste.jpg', Pulseras: '/img/pulsera-perlas.jpg' },
+  franjaJoya: 'negro-y-plateado',
+  franjaImg: '/img/negro-plateado-ancha.jpg',
+  franjaTitulo: 'Negro y plateado',
+  medidaImg: '/img/portada.jpg', // hasta tener una foto de Valentín trabajando
+  medidaTitulo: 'Diseño y fabricación\nde joyas a medida',
+  cuidadosIntro: 'Sacate las joyas para bañarte, nadar, dormir o usar productos de limpieza. Con eso ya duran mucho más.',
+  cuidados: [
+    { titulo: 'Plata', texto: 'Es normal que se oscurezca con el tiempo: no está dañada. Se limpia con un paño suave para plata. Guardala seca, en una bolsita cerrada y separada de otras piezas.' },
+    { titulo: 'Oro', texto: 'Lavala con agua tibia, jabón neutro y un cepillo muy suave. Enjuagá y secá bien. Guardala aparte, porque se puede rayar con otras joyas.' },
+    { titulo: 'Perlas', texto: 'Ponételas al final, después del perfume y las cremas. Al sacártelas, pasales un paño suave. No las dejes en remojo.' },
+    { titulo: 'Piedras', texto: 'Evitá los golpes y los cambios bruscos de temperatura. Si notás que una piedra se mueve, no la uses hasta que la revise un joyero.' },
+    { titulo: 'Terminación oxidada', texto: 'El tono oscuro es parte del diseño. No uses líquidos para limpiar plata, porque lo borran.' },
+  ],
+  medidas: [
+    { titulo: 'Anillo', texto: 'Rodeá la base del dedo con un hilo o una tira de papel, sin apretar. Marcá dónde se juntan las puntas y medí el largo en milímetros. Tiene que pasar cómodo por el nudillo.' },
+    { titulo: 'Pulsera', texto: 'Medí el contorno de la muñeca y sumale uno o dos centímetros, según cuán suelta te guste.' },
+    { titulo: 'Cadena', texto: 'Medí una que ya te quede bien, abierta y estirada, de punta a punta.' },
+  ],
   medida,
   colecciones,
 }

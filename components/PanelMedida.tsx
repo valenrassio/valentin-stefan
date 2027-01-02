@@ -6,7 +6,7 @@ import BotonFoto, { NO_GUARDO } from './BotonFoto'
 
 // Las opciones de la página "A medida": agregar, ocultar, cambiar nombre y foto.
 // Con "solo" muestra una única lista, para usarla dentro de otra sección.
-export default function PanelMedida({ solo, titulo = 'A medida' }: { solo?: string; titulo?: string }) {
+export default function PanelMedida({ solo, titulo }: { solo?: string; titulo: string }) {
   const { ajustes, guardarAjustes } = useTienda()
   const { medida } = ajustes
   const [lista, setLista] = useState(solo ?? 'pieza')
@@ -46,7 +46,7 @@ export default function PanelMedida({ solo, titulo = 'A medida' }: { solo?: stri
   }
   return (
     <>
-      <div className="p-titulo">{solo ? <h2>{titulo}</h2> : <h1>{titulo}</h1>}
+      <div className="p-titulo"><h2>{titulo}</h2>
         <button className="boton" onClick={() => abrir({ id: `op-${Date.now()}`, nombre: '', img: '', visible: true })}>Agregar opción</button></div>
       {!solo && <label className="p-cual">Qué lista querés cambiar
         <select value={lista} disabled={yendo} onChange={(e) => { setLista(e.target.value); abrir(null) }}>{listas.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>}

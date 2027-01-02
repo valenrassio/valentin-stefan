@@ -32,7 +32,18 @@ export type OpcionMedida = { id: string; nombre: string; img: string; visible: b
 
 export type Coleccion = { slug: string; nombre: string; frase: string; img: string; visible: boolean }
 
+export type Consejo = { titulo: string; texto: string }
+
 export type Ajustes = {
+  tiposImg: Record<string, string> // las fotos de cada tipo en el inicio
+  franjaJoya: string // id de la joya; '' = sin franja
+  franjaImg: string
+  franjaTitulo: string
+  medidaImg: string
+  medidaTitulo: string
+  cuidadosIntro: string
+  cuidados: Consejo[]
+  medidas: Consejo[]
   colecciones: Coleccion[]
   whatsapp: string
   horarios: string

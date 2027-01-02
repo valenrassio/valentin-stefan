@@ -2,18 +2,21 @@
 import Link from 'next/link'
 import { Lista } from '@/components/Colecciones'
 import { Fila } from '@/components/Tarjeta'
-import { foto } from '@/lib/datos'
+import { ajustesIniciales } from '@/lib/cliente'
+import { foto, urlJoya } from '@/lib/datos'
 import { useTienda } from '@/lib/tienda'
 
+// El encuadre vale para la foto original; las que se suben en el panel van centradas.
 const TIPOS_PORTADA = [
-  ['Aros', '/joyas/aros/', '/img/argollas-trenzadas.jpg', '50% 52%'],
-  ['Dijes', '/joyas/dijes/', '/img/vibora.jpg', '50% 30%'],
-  ['Anillos', '/joyas/anillos/', '/img/anillo-celeste.jpg', '50% 85%'],
-  ['Pulseras', '/joyas/pulseras/', '/img/pulsera-perlas.jpg', '50% 62%'],
+  ['Aros', '/joyas/aros/', '50% 52%'],
+  ['Dijes', '/joyas/dijes/', '50% 30%'],
+  ['Anillos', '/joyas/anillos/', '50% 85%'],
+  ['Pulseras', '/joyas/pulseras/', '50% 62%'],
 ]
 
 export default function Inicio() {
   const { joyas, ajustes } = useTienda()
+  const franja = joyas.find((x) => x.id === ajustes.franjaJoya && x.visible)
   const deTipo = (t: string) => joyas.filter((x) => x.visible && x.tipo === t)
   return (
     <>
@@ -25,18 +28,22 @@ export default function Inicio() {
         </div>
       </section>
       <section className="tipos" aria-label="Tipos de joya">
-        {TIPOS_PORTADA.map(([t, h, img, pos], i) => (
+        {TIPOS_PORTADA.map(([t, h, pos], i) => {
+          const original = ajustesIniciales.tiposImg[t]
+          const img = ajustes.tiposImg[t] || original
+          return (
           <Link key={t} href={h} data-ap="foto" style={{ '--i': i % 2 } as React.CSSProperties}>
-            <div className="recorte"><img src={foto(img)} alt="" loading="lazy" style={{ objectPosition: pos }} /></div><span>{t}</span>
+            <div className="recorte"><img src={foto(img)} alt="" loading="lazy" style={img === original ? { objectPosition: pos } : undefined} /></div><span>{t}</span>
           </Link>
-        ))}
+          )
+        })}
       </section>
       <section className="bloque"><div className="fila-cabeza" data-ap><h2>Colecciones</h2><Link href="/colecciones/">Ver todas</Link></div><Lista /></section>
       <Fila titulo="Dijes" joyas={deTipo('Dijes')} href="/joyas/dijes/" />
-      <Link href="/joya/negro-y-plateado/" className="banda" data-ap="foto">
-        <div className="recorte"><img src={foto('/img/negro-plateado-ancha.jpg')} alt="" loading="lazy" style={{ objectPosition: '50% 100%' }} /></div>
-        <span>Negro y plateado</span>
-      </Link>
+      {franja && <Link href={urlJoya(franja)} className="banda" data-ap="foto">
+        <div className="recorte"><img src={foto(ajustes.franjaImg)} alt="" loading="lazy" style={ajustes.franjaImg === ajustesIniciales.franjaImg ? { objectPosition: '50% 100%' } : undefined} /></div>
+        <span>{ajustes.franjaTitulo}</span>
+      </Link>}
       <section className="partida">
         <div className="recorte" data-ap="foto"><img src={foto(ajustes.joyeroImg)} alt="" loading="lazy" /></div>
         <div className="partida-texto"><p data-ap>El joyero</p><h2 data-ap>{ajustes.joyeroTitulo}</h2><p data-ap>{ajustes.joyeroTexto.split('\n')[0]}</p><Link href="/joyero/" className="subrayado" data-ap>Conocerlo</Link></div>

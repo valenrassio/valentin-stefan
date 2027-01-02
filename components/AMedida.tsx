@@ -45,9 +45,8 @@ export default function AMedida() {
   }
   return (
     <div className="medida">
-      <h1 data-ap>Diseño y fabricación<br />de joyas a medida</h1>
-      {/* Lugar para la foto de Valentín trabajando, en blanco y negro, cuando la tengamos. */}
-      <div className="recorte medida-foto" data-ap="foto"><img src={foto('/img/portada.jpg')} alt="Dije de elefante con cadena gruesa" /></div>
+      <h1 data-ap className="renglones">{ajustes.medidaTitulo}</h1>
+      <div className="recorte medida-foto" data-ap="foto"><img src={foto(ajustes.medidaImg)} alt="" /></div>
       <section>
         <div data-ap><h2>Qué querés hacer</h2>
           <Elegir titulo="Qué querés hacer" opciones={lista('pieza')} valor={pieza} elegir={(v) => { setPieza(v); poner({ estilo: '', sabe: 'No lo sé', a: '', b: '' }) }} />

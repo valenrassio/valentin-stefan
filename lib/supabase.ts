@@ -32,12 +32,20 @@ export async function leerTodo(): Promise<{ joyas: Joya[]; ajustes: Partial<Ajus
 
 // Las fotos nuevas llegan como data: desde el panel; se suben y se guarda la dirección.
 async function subirFoto(b: SupabaseClient, img: string): Promise<string> {
-  if (!img.startsWith('data:')) return img
+  if (!img.startsWith('data:image/')) return img
   const archivo = await (await fetch(img)).blob()
   const nombre = `${crypto.randomUUID()}.jpg`
   const { error } = await b.storage.from('fotos').upload(nombre, archivo, { contentType: 'image/jpeg', cacheControl: '31536000' })
   if (error) throw error
   return b.storage.from('fotos').getPublicUrl(nombre).data.publicUrl
+}
+
+// Sube las fotos nuevas que haya en cualquier parte de los ajustes.
+async function subirFotos<T>(b: SupabaseClient, v: T): Promise<T> {
+  if (typeof v === 'string') return (await subirFoto(b, v)) as T
+  if (Array.isArray(v)) return (await Promise.all(v.map((x) => subirFotos(b, x)))) as T
+  if (v && typeof v === 'object') return Object.fromEntries(await Promise.all(Object.entries(v).map(async ([k, x]) => [k, await subirFotos(b, x)]))) as T
+  return v
 }
 
 export async function escribirJoya(x: Joya): Promise<boolean> {
@@ -56,10 +64,7 @@ export async function escribirJoya(x: Joya): Promise<boolean> {
 export async function escribirAjustes(a: Ajustes): Promise<boolean> {
   try {
     const b = await base()
-    const medida: Ajustes['medida'] = {}
-    for (const [k, lista] of Object.entries(a.medida)) medida[k] = await Promise.all(lista.map(async (o) => ({ ...o, img: await subirFoto(b, o.img) })))
-    const colecciones = await Promise.all(a.colecciones.map(async (c) => ({ ...c, img: await subirFoto(b, c.img) })))
-    const datos = { ...a, medida, colecciones, portadaImg: await subirFoto(b, a.portadaImg), joyeroImg: await subirFoto(b, a.joyeroImg), alianzasImg: await subirFoto(b, a.alianzasImg) }
+    const datos = await subirFotos(b, a)
     const { data, error } = await b.from('ajustes').upsert({ id: 1, datos }).select('id')
     return !error && data.length === 1
   } catch {

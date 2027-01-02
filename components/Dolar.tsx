@@ -66,7 +66,8 @@ export default function Dolar({ noGuardo }: { noGuardo: string }) {
       <form className="p-form p-valores" onSubmit={async (e) => { e.preventDefault(); setNota('Guardando…'); setNota((await guardarAjustes(b)) ? 'Cambios guardados.' : noGuardo) }}>
         <h2>Valores para la cuenta</h2>
         <label>Qué dólar usar<select value={b.dolarTipo} onChange={(e) => cambiar({ dolarTipo: e.target.value as TipoDolar })}>{TODOS.map((t) => <option key={t} value={t}>{TIPOS_DOLAR[t]}</option>)}</select></label>
-        <label>Redondear para arriba a<select value={b.redondeo} onChange={(e) => cambiar({ redondeo: e.target.value })}>{['1', '100', '500', '1000'].map((r) => <option key={r} value={r}>{r === '1' ? 'Sin redondear' : pesos(Number(r))}</option>)}</select></label>
+        <label>Redondear el precio final<select value={b.redondeo} onChange={(e) => cambiar({ redondeo: e.target.value })}>{['1', '100', '500', '1000'].map((r) => <option key={r} value={r}>{r === '1' ? 'Sin redondear' : `De a ${pesos(Number(r))}`}</option>)}</select>
+          <span className="p-cuenta">Es el precio en pesos que ve el cliente. Siempre sube, nunca baja. Ejemplo: {pesos(82320)} se muestra como <b>{pesos(Math.ceil(82320 / (numero(b.redondeo) || 1)) * (numero(b.redondeo) || 1))}</b>.</span></label>
         {([['usdPlata', 'plata'], ['usdOro', 'oro']] as const).map(([k, m]) => (
           <label key={k}>Gramo de {m}, en dólares<input inputMode="decimal" required value={b[k]} onChange={(e) => cambiar({ [k]: e.target.value.replace(/[^\d.,]/g, '') })} />
             <span className="p-cuenta">{valor && numero(b[k]) ? <>1 g = {dolares(numero(b[k]))} × {pesos(valor)} = <b>{pesos(numero(b[k]) * valor)}</b></> : 'Escribí un número, por ejemplo 6,50.'}</span></label>
